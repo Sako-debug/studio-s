@@ -1,1 +1,679 @@
-Studio S
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f5f0">
+  <meta name="description" content="STUDIO S – deine Fashion-Community mit integriertem Design Studio.">
+
+  <title>STUDIO S — Your Fashion. Your Community. Your Studio.</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Supabase -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js" defer></script>
+<script src="auth.js" defer></script>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+  }
+}
+</script>
+
+<script type="module">
+  import * as THREE from "three";
+
+  window.THREE = THREE;
+
+  await import("./app.js");
+</script>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <a href="#home" class="brand">
+      <span class="brand-mark">S</span>
+      <span class="brand-name">STUDIO S</span>
+    </a>
+
+    <nav class="main-navigation">
+      <a href="#home" class="nav-link active">HOME</a>
+      <a href="#discover" class="nav-link">DISCOVER</a>
+      <a href="#home-choices" class="nav-link">DESIGN STUDIO</a>
+      <a href="#collection-view" class="nav-link">COLLECTIONS</a>
+      <a href="#community" class="nav-link">COMMUNITY</a>
+    </nav>
+
+    <a href="#community" class="header-profile" aria-label="Community">
+      <span>PROFILE</span>
+      <span class="profile-circle">S</span>
+    </a>
+  </header>
+
+  <main>
+
+    
+<header class="site-header">
+  <nav class="main-nav container">
+
+    <a href="#home" class="logo">
+      <span class="logo-mark">S</span>
+      <span class="logo-name">STUDIO S</span>
+    </a>
+
+    <div class="nav-links">
+      <a href="#home" class="nav-link">HOME</a>
+      <a href="#vision" class="nav-link">OUR VISION</a>
+      <a href="#editorial" class="nav-link">EDITORIAL</a>
+      <a href="#contact" class="nav-link">CONTACT</a>
+    </div>
+
+    <a href="#editorial" class="nav-cta">
+      EXPLORE STUDIO S <span>↗</span>
+    </a>
+
+  </nav>
+</header>
+
+<main>
+
+  <section id="home" class="home-section">
+
+    <div class="home-topline">
+      <span>INDEPENDENT FASHION PLATFORM</span>
+      <span>CREATIVITY WITHOUT LIMITS — EST. 2026</span>
+    </div>
+
+    <div class="home-hero">
+
+      <div class="home-hero-copy">
+
+        <p class="eyebrow">
+          A SPACE FOR CREATIVE MINDS
+        </p>
+
+        <h1>
+          Fashion is<br>
+          an art of<br>
+          <em>expression.</em>
+        </h1>
+
+        <p class="home-description">
+          Discover new perspectives. Explore your identity.
+          Create something that has never existed before.
+        </p>
+
+        <a href="#vision" class="hero-button">
+          DISCOVER OUR WORLD
+          <span>↗</span>
+        </a>
+
+        <div class="hero-edition">
+          <span>STUDIO S</span>
+          <span>THE NEW CREATIVE GENERATION</span>
+        </div>
+
+      </div>
+
+      <div class="home-hero-image">
+
+        <img
+          src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1400&q=90"
+          alt="STUDIO S fashion editorial campaign"
+        >
+
+        <div class="hero-image-overlay">
+          <span>01 / THE ART OF FASHION</span>
+          <span>STUDIO S EDITORIAL</span>
+        </div>
+
+        <div class="hero-image-number">S.</div>
+
+      </div>
+
+    </div>
+
+<section class="home-choices" id="home-choices">
+
+  <div class="choices-heading">
+    <p class="eyebrow">EXPLORE STUDIO S</p>
+    <h2>Find your own <em>way.</em></h2>
+    <p>Discover inspiration, connect with creatives or bring your own ideas to life.</p>
+  </div>
+
+  <div class="choices-grid">
+
+    <a href="perspective.html" class="choice-card">
+      <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1200&q=85"
+           alt="Fashion aesthetics and inspiration">
+      <div class="choice-overlay">
+        <span>01 / DISCOVER</span>
+        <h3>Just browsing?</h3>
+        <p>Explore fashion aesthetics, discover new styles and find your perspective.</p>
+        <strong>EXPLORE ↗</strong>
+      </div>
+    </a>
+
+    <a href="community.html" class="choice-card">
+      <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1200&q=85"
+           alt="Fashion community inspiration">
+      <div class="choice-overlay">
+        <span>02 / COMMUNITY</span>
+        <h3>Looking for inspiration?</h3>
+        <p>Discover creative ideas, explore designs and connect with the community.</p>
+        <strong>DISCOVER COMMUNITY ↗</strong>
+      </div>
+    </a>
+
+    <a href="create.html" class="choice-card">
+      <img src="https://images.unsplash.com/photo-1551232864-3f0890e580d9?auto=format&fit=crop&w=1200&q=85"
+           alt="Fashion design and creative expression">
+      <div class="choice-overlay">
+        <span>03 / DESIGN STUDIO</span>
+        <h3>Ready to create?</h3>
+        <p>Turn your ideas into your own clothing designs in our design studio.</p>
+        <strong>START CREATING ↗</strong>
+      </div>
+    </a>
+
+  </div>
+</section>
+
+    <div class="home-scroll">
+      <span>SCROLL TO EXPLORE</span>
+      <span class="scroll-line"></span>
+    </div>
+
+  </section>
+
+
+  <section id="vision" class="vision-section">
+
+    <div class="vision-side">
+      <p class="eyebrow">01 / OUR PHILOSOPHY</p>
+      <span class="vision-number">S — 001</span>
+    </div>
+
+    <div class="vision-content">
+
+      <p class="eyebrow">MORE THAN FASHION</p>
+
+      <h2>
+        Style is personal.<br>
+        Creativity is <em>limitless.</em>
+      </h2>
+
+      <p>
+        We believe fashion is more than what you wear.
+        It is a way to communicate, experiment and express
+        who you are without saying a word.
+      </p>
+
+      <p>
+        STUDIO S is a space where imagination meets design
+        and individual ideas become something extraordinary.
+      </p>
+
+    </div>
+
+  </section>
+
+  <section id="contact" class="home-closing">
+
+    <p class="eyebrow">THE FUTURE IS CREATIVE</p>
+
+    <h2>
+      Your vision.<br>
+      Your world.<br>
+      <em>Your STUDIO.</em>
+    </h2>
+
+    <p>
+      A new chapter in creative fashion begins here.
+    </p>
+
+    <a href="#home" class="closing-link">
+      BACK TO THE BEGINNING ↗
+    </a>
+
+    <div class="closing-watermark">STUDIO S</div>
+
+  </section>
+
+</main>
+
+    <!-- VISION -->
+    <section class="intro-section">
+      <div class="section-number">01 — OUR VISION</div>
+
+      <div class="intro-content">
+        <p class="eyebrow">MORE THAN A DESIGN TOOL</p>
+
+        <h2>
+          Fashion is not just<br>
+          what you wear.<br>
+          <em>It's what you create.</em>
+        </h2>
+
+        <p>
+          STUDIO S bringt kreative Menschen zusammen.
+          Vom ersten Entwurf bis zur eigenen Kollektion:
+          Hier kannst du experimentieren, gestalten und
+          deine kreative Vision entwickeln.
+        </p>
+      </div>
+    </section>
+
+    <!-- STUDIO INTRO -->
+    <section class="studio-intro-section">
+      <div class="studio-intro-image">
+  <img
+    src="https://images.unsplash.com/photo-1452860606245-08befc0ff44b?auto=format&fit=crop&w=1200&q=85"
+    alt="Creative fashion design atelier with sketches and materials">
+</div>
+
+      <div class="studio-intro-content">
+        <p class="eyebrow">YOUR CREATIVE SPACE</p>
+
+        <h2>
+          Imagine it.<br>
+          Design it.<br>
+          <em>Make it yours.</em>
+        </h2>
+
+        <p>
+          Beginne mit einem Grundmodell oder einer eigenen Idee.
+          Wähle Materialien, Farben und Muster und gestalte
+          dein persönliches Kleidungsstück.
+        </p>
+
+        <a href="#home-choices" class="button-dark">ENTER DESIGN STUDIO ↗</a>
+      </div>
+    </section>
+
+    <!-- DESIGN STUDIO -->
+    <section id="studio-view" class="design-studio-section">
+
+      <div class="studio-page-heading">
+  <div>
+    <p class="eyebrow">CREATE YOUR OWN FASHION</p>
+    <h2>Design Studio</h2>
+    <p>Deine Ideen. Deine Materialien. Dein Design.</p>
+  </div>
+
+  <div class="studio-heading-actions">
+
+    <button id="save-btn" class="button-dark" type="button">
+      SAVE DESIGN ↗
+    </button>
+
+    <button id="publish-btn" class="button-outline" type="button">
+      PUBLISH TO COMMUNITY ↗
+    </button>
+
+  </div>
+</div>
+
+      <!-- DESIGN NAME -->
+      <div class="design-name-control">
+        <label for="design-name">Designname</label>
+        <input
+          type="text"
+          id="design-name"
+          value="Untitled Design"
+          placeholder="Name deines Designs"
+        >
+      </div>
+
+      <!-- MODE SWITCH -->
+      <div class="design-mode-switch">
+        <button type="button" id="mode-2d" class="active">
+          2D DESIGN
+        </button>
+
+        <button type="button" id="mode-3d">
+          3D PREVIEW
+        </button>
+      </div>
+
+      <div class="studio-layout">
+
+        <!-- LEFT PANEL -->
+        <aside class="panel left-panel">
+
+          <div class="panel-heading">
+            <span class="panel-number">01</span>
+            <h3>Garment</h3>
+          </div>
+
+          <label for="garment-type">Kleidungsstück auswählen</label>
+
+          <select id="garment-type">
+            <option value="tshirt">T-Shirt</option>
+            <option value="hoodie">Hoodie</option>
+            <option value="shirt">Hemd / Bluse</option>
+            <option value="sweater">Pullover</option>
+            <option value="dress">Kleid</option>
+            <option value="skirt">Rock</option>
+            <option value="trousers">Hose</option>
+            <option value="jacket">Jacke</option>
+            <option value="coat">Mantel</option>
+            <option value="top">Top</option>
+          </select>
+
+          <div class="panel-divider"></div>
+
+          <div class="panel-heading">
+            <span class="panel-number">02</span>
+            <h3>Fabric</h3>
+          </div>
+
+          <label for="fabric-type">Material</label>
+
+          <select id="fabric-type">
+            <option value="cotton">Baumwolle</option>
+            <option value="denim">Denim</option>
+            <option value="linen">Leinen</option>
+            <option value="silk">Seide</option>
+            <option value="satin">Satin</option>
+            <option value="wool">Wolle</option>
+            <option value="jersey">Jersey</option>
+            <option value="canvas">Canvas</option>
+          </select>
+
+          <label for="base-color">Grundfarbe</label>
+
+          <div class="color-control">
+            <input type="color" id="base-color" value="#d8d2c8">
+            <span id="base-color-value">#D8D2C8</span>
+          </div>
+
+          <div class="color-library">
+            <label>Color library</label>
+            <div id="color-swatches" class="color-swatches"></div>
+
+            <button type="button" id="add-color-btn" class="button-outline">
+              + FARBE SPEICHERN
+            </button>
+          </div>
+
+          <label for="print-type">Muster</label>
+
+          <select id="print-type">
+            <option value="none">Kein Muster</option>
+            <option value="stripes">Streifen</option>
+            <option value="dots">Punkte</option>
+            <option value="checks">Karos</option>
+            <option value="waves">Wellen</option>
+          </select>
+
+          <div class="panel-divider"></div>
+
+          <div class="panel-heading">
+            <span class="panel-number">03</span>
+            <h3>Details</h3>
+          </div>
+
+          <div class="detail-options">
+            <label><input type="checkbox" data-detail="pocket"> Tasche</label>
+            <label><input type="checkbox" data-detail="collar"> Kragen</label>
+            <label><input type="checkbox" data-detail="buttons"> Knöpfe</label>
+            <label><input type="checkbox" data-detail="zipper"> Reißverschluss</label>
+            <label><input type="checkbox" data-detail="seams"> Nähte</label>
+            <label><input type="checkbox" data-detail="cuffs"> Bündchen</label>
+            <label><input type="checkbox" data-detail="hood"> Kapuze</label>
+            <label><input type="checkbox" data-detail="belt"> Gürtel</label>
+          </div>
+
+        </aside>
+
+        <!-- WORKSPACE -->
+        <section class="workspace">
+
+          <div class="workspace-header">
+            <div>
+              <p class="eyebrow">YOUR DESIGN</p>
+              <h3 id="preview-title">Dein T-Shirt</h3>
+            </div>
+
+            <div class="side-controls">
+              <button type="button" data-side="front" class="active">
+                VORDERSEITE
+              </button>
+
+              <button type="button" data-side="back">
+                RÜCKSEITE
+              </button>
+            </div>
+          </div>
+
+          <!-- 2D VIEW -->
+          <div class="studio-canvas">
+            <div id="garment-stage">
+              <svg id="garment-svg" viewBox="0 0 500 680"" xmlns="http://www.w3.org/2000/svg"></svg>
+              <svg id="drawing-svg" viewBox="0 0 500 550" xmlns="http://www.w3.org/2000/svg"></svg>
+              <div id="canvas-message">Beginne mit deinem Design</div>
+            </div>
+          </div>
+
+          <!-- 3D VIEW -->
+          <div class="studio-3d-section" id="studio-3d-section" hidden>
+
+  <div class="studio-3d-heading">
+    <p class="eyebrow">STUDIO S / 3D ATELIER</p>
+    <h3>3D GARMENT PREVIEW</h3>
+  </div>
+
+  <div id="studio-3d-viewer">
+    <div id="studio-3d-canvas">
+      <p id="studio-3d-loading">
+        YOUR 3D DESIGN WILL APPEAR HERE
+      </p>
+    </div>
+  </div>
+
+  <p class="studio-3d-caption">
+    DRAG TO ROTATE · 3D PREVIEW
+  </p>
+
+</div>
+        </section>
+
+        <!-- RIGHT PANEL -->
+        <aside class="panel right-panel">
+
+          <div class="panel-heading">
+            <span class="panel-number">04</span>
+            <h3>Drawing tools</h3>
+          </div>
+
+          <div class="tool-buttons">
+            <button type="button" data-tool="draw" class="active">
+              ✎ Zeichnen
+            </button>
+
+            <button type="button" data-tool="erase">
+              Radieren
+            </button>
+          </div>
+
+          <label for="brush-color">Zeichenfarbe</label>
+
+          <div class="color-control">
+            <input type="color" id="brush-color" value="#292923">
+            <span id="brush-color-value">#292923</span>
+          </div>
+
+          <label for="brush-size">Pinselgröße</label>
+          <input type="range" id="brush-size" min="1" max="40" value="5">
+          <span id="brush-size-value" class="range-value">5</span>
+
+          <div class="drawing-actions">
+            <button type="button" id="undo-btn">↶ Undo</button>
+            <button type="button" id="redo-btn">↷ Redo</button>
+          </div>
+
+          <div class="panel-divider"></div>
+
+          <div class="panel-heading">
+            <span class="panel-number">05</span>
+            <h3>Add text</h3>
+          </div>
+
+          <label for="design-text">Dein Text</label>
+          <input type="text" id="design-text" placeholder="Text eingeben ...">
+
+          <label for="text-font">Schriftart</label>
+
+          <select id="text-font">
+            <option value="Arial">Arial</option>
+            <option value="Georgia">Georgia</option>
+            <option value="Times New Roman">Times New Roman</option>
+            <option value="Courier New">Courier New</option>
+            <option value="Verdana">Verdana</option>
+          </select>
+
+          <label for="text-size">Schriftgröße</label>
+          <input type="number" id="text-size" min="8" max="100" value="28">
+
+          <label for="text-color">Textfarbe</label>
+
+          <div class="color-control">
+            <input type="color" id="text-color" value="#292923">
+            <span id="text-color-value">#292923</span>
+          </div>
+
+          <button type="button" id="place-text-btn" class="button-dark place-text-button">
+            TEXT PLATZIEREN
+          </button>
+
+          <p id="text-hint" class="text-hint">
+            Klicke anschließend auf die gewünschte Stelle des Kleidungsstücks.
+          </p>
+
+        </aside>
+
+      </div>
+    </section>
+
+    <!-- COLLECTIONS -->
+    <section id="collection-view" class="collection-section">
+
+      <div class="studio-page-heading">
+        <div>
+          <p class="eyebrow">YOUR CREATIVE ARCHIVE</p>
+          <h2>My Collections</h2>
+          <p>Alle deine gespeicherten Designs an einem Ort.</p>
+        </div>
+
+        <button type="button" id="new-design-btn" class="button-dark">
+          + NEW DESIGN
+        </button>
+      </div>
+
+      <div id="design-list"></div>
+
+      <div id="empty-state">
+        <p class="eyebrow">YOUR STORY STARTS HERE</p>
+        <h3>Deine Kollektion beginnt hier.</h3>
+        <p>
+          Speichere deinen ersten Entwurf und baue deine eigene Fashion-Kollektion auf.
+        </p>
+        <a href="studio.html" class="text-link">ZUM DESIGN STUDIO ↗</a>
+      </div>
+
+    </section>
+
+    <!-- COMMUNITY -->
+    <section id="community" class="community-section">
+
+      <div class="community-image">
+  <img
+    src="https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=1200&q=85"
+    alt="Fashion community and creative streetwear">
+</div>
+
+      <div class="community-content">
+        <p class="eyebrow">CREATIVITY BRINGS US TOGETHER</p>
+
+        <h2>
+          Your ideas<br>
+          deserve to be seen.
+        </h2>
+
+        <p>
+          Entdecke kreative Köpfe, präsentiere deine Designs
+          und werde Teil einer neuen Fashion-Community.
+        </p>
+
+        <span class="coming-soon-label">
+          COMMUNITY — IN ENTWICKLUNG
+        </span>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="studio-footer">
+
+  <div class="footer-main">
+
+    <div class="footer-about">
+      <span class="footer-logo">S</span>
+      <p class="footer-eyebrow">MORE THAN JUST FASHION</p>
+      <h2>A place where<br><em>creativity belongs.</em></h2>
+
+      <p class="footer-description">
+        STUDIO S is a creative fashion platform where people can
+        discover unique clothing designs, share their ideas and
+        create their own garments. Whether you are a beginner,
+        a fashion enthusiast or an experienced designer, STUDIO S
+        gives you a space to express your creativity and connect
+        with people who share your passion for fashion.
+      </p>
+    </div>
+
+    <div class="footer-community">
+
+      <p class="footer-eyebrow">OUR COMMUNITY</p>
+      <h3>Growing together.</h3>
+
+      <div class="community-number">
+        <span id="registered-user-count">—</span>
+      </div>
+
+      <p class="community-caption">
+        Registered members
+      </p>
+
+      <p class="community-note">
+        Our community is just getting started.
+      </p>
+
+      <a href="register.html" class="footer-register">BECOME A MEMBER ↗</a>
+
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <span>© 2026 STUDIO S</span>
+    <span>DESIGNED FOR CREATIVITY.</span>
+    <a href="#home">BACK TO TOP ↑</a>
+  </div>
+
+</footer>
+</body>
+</html>

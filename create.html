@@ -1,0 +1,332 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Choose Your Creation | STUDIO S</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: #f6f4ef;
+      color: #292722;
+      font-family: "DM Sans", Arial, sans-serif;
+    }
+
+    .create-choice-page {
+      min-height: 100vh;
+      background: #f6f4ef;
+    }
+
+    .create-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 25px 8%;
+      border-bottom: 1px solid #e5e0d7;
+    }
+
+    .create-logo {
+      color: #292722;
+      text-decoration: none;
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 31px;
+      letter-spacing: 4px;
+    }
+
+    .create-back {
+      color: #777168;
+      text-decoration: none;
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      transition: color .3s ease;
+    }
+
+    .create-back:hover {
+      color: #a18c6b;
+    }
+
+    .create-intro {
+      text-align: center;
+      padding: 95px 20px 65px;
+    }
+
+    .create-eyebrow {
+      font-size: 10px;
+      letter-spacing: 4px;
+      color: #a18c6b;
+      margin-bottom: 23px;
+    }
+
+    .create-intro h1 {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: clamp(42px, 6vw, 70px);
+      font-weight: 400;
+      line-height: 1.15;
+      margin: 0 0 22px;
+    }
+
+    .create-intro h1 em {
+      color: #a18c6b;
+      font-weight: 400;
+    }
+
+    .create-intro p:last-child {
+      color: #777168;
+      font-size: 13px;
+      line-height: 1.9;
+    }
+
+    .create-options {
+  width: min(1640px, 92%);
+  margin: 0 auto 100px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 30px;
+  align-items: stretch;
+}
+
+    .create-option {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 420px;
+  min-width: 0;
+  background: #fff;
+  color: #292722;
+  text-decoration: none;
+  border: 1px solid #e8e3da;
+  overflow: hidden;
+  transition: box-shadow .4s ease;
+  cursor: pointer;
+}
+
+.create-option:hover {
+  box-shadow: 0 20px 45px rgba(45, 39, 30, .10);
+}
+
+    .create-option:hover {
+      transform: translateY(-7px);
+      box-shadow: 0 20px 45px rgba(45, 39, 30, .10);
+    }
+
+  .create-option-image {
+  display: block;
+  width: 100%;
+  height: 420px;
+  overflow: hidden;
+  background: #ded8cd;
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.create-option-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform .8s ease;
+}
+
+.create-option:hover .create-option-image img {
+  transform: scale(1.045);
+}
+    .create-option-image img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      transition: transform .8s ease;
+    }
+
+    .create-option:hover .create-option-image img {
+      transform: scale(1.045);
+    }
+
+    .create-option-content {
+      padding: 32px 35px 36px;
+    }
+.create-option-content {
+  grid-column: 1;
+  grid-row: 1;
+  padding: 32px 35px 36px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* Zweite Karte: Bild links, Text rechts */
+.create-option:nth-child(2) .create-option-image {
+  grid-column: 1;
+}
+
+.create-option:nth-child(2) .create-option-content {
+  grid-column: 2;
+}
+    .create-option-number {
+      color: #a18c6b;
+      font-size: 9px;
+      letter-spacing: 3px;
+    }
+
+    .create-option h2 {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: clamp(27px, 3vw, 38px);
+      font-weight: 400;
+      margin: 17px 0 13px;
+    }
+
+    .create-option p {
+      color: #777168;
+      font-size: 12px;
+      line-height: 1.9;
+      max-width: 390px;
+      min-height: 48px;
+    }
+
+    .create-option-link {
+      display: inline-block;
+      margin-top: 23px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #a18c6b;
+      color: #292722;
+      font-size: 9px;
+      letter-spacing: 2px;
+      transition: color .3s ease;
+    }
+
+    .create-option:hover .create-option-link {
+      color: #a18c6b;
+    }
+
+    .create-footer {
+      text-align: center;
+      padding: 27px 15px;
+      border-top: 1px solid #e5e0d7;
+      color: #928a7e;
+      font-size: 9px;
+      letter-spacing: 3px;
+    }
+
+   @media (max-width: 700px) {
+  .create-topbar {
+    padding: 22px 6%;
+  }
+
+  .create-intro {
+    padding: 65px 20px 45px;
+  }
+
+  .create-options {
+  grid-template-columns: 1fr;
+  width: 88%;
+  gap: 24px;
+}
+
+  .create-option {
+    grid-template-columns: 1fr;
+    grid-template-rows: 300px auto;
+  }
+
+  .create-option-image,
+  .create-option:nth-child(2) .create-option-image {
+    grid-column: 1;
+    grid-row: 1;
+    height: 300px;
+  }
+
+  .create-option-content,
+  .create-option:nth-child(2) .create-option-content {
+    grid-column: 1;
+    grid-row: 2;
+    padding: 26px;
+  }
+}
+  </style>
+</head>
+
+<body class="create-page">
+
+  <main class="create-choice-page">
+
+    <header class="create-topbar">
+      <a href="index.html" class="create-logo">S.</a>
+      <a href="index.html" class="create-back">← Back to home</a>
+    </header>
+
+    <section class="create-intro">
+      <p class="create-eyebrow">STUDIO S / YOUR CREATIVE SPACE</p>
+      <h1>How do you want to <em>create?</em></h1>
+      <p>
+        Every great design starts somewhere.<br>
+        Choose the creative path that feels right for you.
+      </p>
+    </section>
+
+    <section class="create-options">
+
+      <!-- OPTION 1: CREATE FROM SCRATCH -->
+      <a href="./scratch.html" class="create-option" aria-label="Open Create from scratch">
+
+        <span class="create-option-image">
+          <img
+            src="https://images.squarespace-cdn.com/content/v1/5fec0c771132b918b81ed739/3babbd95-49d6-4103-b90d-53a697100097/fashion%2Bdesign%2Bcareer.png?format=2500w"
+            alt="Fashion design sketch">
+        </span>
+
+        <div class="create-option-content">
+          <span class="create-option-number">01 / YOUR OWN CREATION</span>
+          <h2>Create from scratch</h2>
+          <p>
+            Start with a blank canvas. Draw your own garment,
+            shape every detail and bring your personal vision to life.
+          </p>
+          <span class="create-option-link">START FROM ZERO ↗</span>
+        </div>
+
+      </a>
+
+      <!-- OPTION 2: START WITH A TEMPLATE -->
+      <a href="studio.html" class="create-option">
+
+  <div class="create-option-content">
+    <span class="create-option-number">02 / YOUR STARTING POINT</span>
+
+    <h2>Start with a template</h2>
+
+    <p>
+      Choose an existing garment and make it your own with
+      individual colors, fabrics, patterns and details.
+    </p>
+
+    <span class="create-option-link">EXPLORE TEMPLATES ↗</span>
+  </div>
+
+ <span class="create-option-image">
+  <img
+    src="https://images.pexels.com/photos/37471948/pexels-photo-37471948.jpeg?cs=srgb"
+    alt="Fashion design workspace with sketches and materials">
+</span>
+
+</a>
+
+    </section>
+
+    <footer class="create-footer">
+      STUDIO S — DESIGNED TO CREATE
+    </footer>
+
+  </main>
+
+</body>
+</html>

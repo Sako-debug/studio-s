@@ -1,0 +1,557 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Community | STUDIO S</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    .community-page {
+      background: #f5f2ec;
+      color: #171717;
+      min-height: 100vh;
+      padding: 70px 7%;
+    }
+
+    .community-header {
+      text-align: center;
+      margin: 35px auto 65px;
+      max-width: 750px;
+    }
+
+    .community-header .eyebrow {
+      letter-spacing: 4px;
+      font-size: 11px;
+    }
+
+    .community-header h1 {
+      font-family: Georgia, serif;
+      font-size: clamp(42px, 7vw, 76px);
+      font-weight: 400;
+      margin: 20px 0;
+    }
+
+    .community-header p {
+      color: #777;
+      line-height: 1.8;
+    }
+
+    .community-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 35px 22px;
+      max-width: 1300px;
+      margin: auto;
+    }
+
+    .community-card {
+      cursor: pointer;
+      background: #fff;
+      transition: transform .3s ease;
+    }
+
+    .community-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .community-card img {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      display: block;
+      background: #e8e3db;
+    }
+
+    .community-card-info {
+      padding: 17px 16px 20px;
+    }
+
+    .community-card-info h3 {
+      font-family: Georgia, serif;
+      font-size: 21px;
+      font-weight: 400;
+      margin: 0 0 7px;
+    }
+
+    .community-card-info p {
+      font-size: 12px;
+      color: #888;
+      margin: 0;
+    }
+
+    .community-rating {
+      color: #a58a58;
+      margin-top: 10px;
+      letter-spacing: 2px;
+    }
+
+    .community-empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 80px 20px;
+      color: #777;
+      line-height: 1.8;
+    }
+
+    .community-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(0,0,0,.75);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow-y: auto;
+    }
+
+    .community-modal.active {
+      display: flex;
+    }
+
+    .community-modal-content {
+      background: #f7f4ee;
+      width: 100%;
+      max-width: 950px;
+      max-height: 90vh;
+      overflow-y: auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      position: relative;
+    }
+
+    .community-modal-image {
+      width: 100%;
+      height: 100%;
+      min-height: 500px;
+      object-fit: cover;
+      background: #e8e3db;
+    }
+
+    .community-modal-details {
+      padding: 45px 35px;
+    }
+
+    .community-close {
+      position: absolute;
+      top: 12px;
+      right: 18px;
+      border: none;
+      background: none;
+      font-size: 30px;
+      cursor: pointer;
+      z-index: 2;
+    }
+
+    .community-modal-details h2 {
+      font-family: Georgia, serif;
+      font-weight: 400;
+      font-size: 34px;
+    }
+
+    .community-description {
+      color: #777;
+      line-height: 1.7;
+      font-size: 14px;
+    }
+
+    .community-stars button {
+      border: none;
+      background: none;
+      font-size: 28px;
+      color: #c8c0b2;
+      cursor: pointer;
+      padding: 2px;
+    }
+
+    .community-stars button.selected {
+      color: #a58a58;
+    }
+
+    .community-comments {
+      margin-top: 35px;
+      border-top: 1px solid #ddd5c9;
+      padding-top: 20px;
+    }
+
+    .community-comments h3 {
+      font-family: Georgia, serif;
+      font-weight: 400;
+      font-size: 24px;
+    }
+
+    .community-comment {
+      border-bottom: 1px solid #e3ddd4;
+      padding: 13px 0;
+      font-size: 13px;
+    }
+
+    .community-comment strong {
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    .community-form textarea {
+      width: 100%;
+      min-height: 85px;
+      resize: vertical;
+      padding: 12px;
+      border: 1px solid #d8d0c5;
+      background: transparent;
+      font: inherit;
+      margin-top: 12px;
+      box-sizing: border-box;
+    }
+
+    .community-button {
+      background: #171717;
+      color: white;
+      border: none;
+      padding: 13px 22px;
+      margin-top: 12px;
+      cursor: pointer;
+      letter-spacing: 1px;
+      font-size: 11px;
+      text-transform: uppercase;
+    }
+
+    .community-status {
+      color: #777;
+      font-size: 13px;
+      margin-top: 10px;
+    }
+
+    @media (max-width: 800px) {
+      .community-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .community-modal-content {
+        grid-template-columns: 1fr;
+      }
+
+      .community-modal-image {
+        min-height: 300px;
+        max-height: 400px;
+      }
+    }
+
+    @media (max-width: 500px) {
+      .community-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .community-page {
+        padding: 45px 5%;
+      }
+
+      .community-modal-details {
+        padding: 30px 22px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="community-page">
+
+    <header class="community-header">
+      <p class="eyebrow">STUDIO S — THE COMMUNITY</p>
+      <h1>Created by you.</h1>
+      <p>
+        A space for creativity, individuality and new perspectives.
+        Discover designs created by the STUDIO S community.
+      </p>
+    </header>
+
+    <section class="community-grid" id="communityGrid">
+      <div class="community-empty">Loading community designs...</div>
+    </section>
+
+  </main>
+
+  <div class="community-modal" id="communityModal">
+    <div class="community-modal-content">
+
+      <button class="community-close" id="closeCommunityModal">×</button>
+
+      <img class="community-modal-image" id="modalImage" src="" alt="Fashion design">
+
+      <div class="community-modal-details">
+
+        <p class="eyebrow">STUDIO S COMMUNITY</p>
+        <h2 id="modalTitle"></h2>
+        <p id="modalDesigner" class="community-description"></p>
+        <p id="modalDescription" class="community-description"></p>
+
+        <div class="community-comments">
+          <h3>Rate this design</h3>
+          <div class="community-stars" id="ratingStars">
+            <button data-rating="1">★</button>
+            <button data-rating="2">★</button>
+            <button data-rating="3">★</button>
+            <button data-rating="4">★</button>
+            <button data-rating="5">★</button>
+          </div>
+          <p id="ratingStatus" class="community-status"></p>
+        </div>
+
+        <div class="community-comments">
+          <h3>Comments</h3>
+          <div id="commentsList"></div>
+
+          <form class="community-form" id="commentForm">
+            <textarea id="commentInput" maxlength="1000"
+              placeholder="Share your thoughts..." required></textarea>
+            <button class="community-button" type="submit">
+              Post comment
+            </button>
+            <p id="commentStatus" class="community-status"></p>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase.js"></script>
+
+  <script>
+    const client = window.supabaseClient;
+
+    const grid = document.getElementById("communityGrid");
+    const modal = document.getElementById("communityModal");
+
+    let selectedDesign = null;
+
+    async function loadDesigns() {
+      const { data, error } = await client
+        .from("community_designs")
+        .select("*")
+        .eq("is_published", true)
+        .order("created_at", { ascending: false });
+
+      if (error) {
+        grid.innerHTML =
+          '<div class="community-empty">Community designs could not be loaded. Please try again later.</div>';
+        console.error(error);
+        return;
+      }
+
+      if (!data || data.length === 0) {
+        grid.innerHTML = `
+          <div class="community-empty">
+            <h2>No designs yet.</h2>
+            <p>Be one of the first to share your creativity with the community.</p>
+          </div>`;
+        return;
+      }
+
+      grid.innerHTML = "";
+
+      for (const design of data) {
+        const card = document.createElement("article");
+        card.className = "community-card";
+
+        const image = document.createElement("img");
+        image.src = design.image_url;
+        image.alt = design.title || "Fashion design";
+
+        const info = document.createElement("div");
+        info.className = "community-card-info";
+
+        const title = document.createElement("h3");
+        title.textContent = design.title;
+
+        const designer = document.createElement("p");
+        designer.textContent = "Created by " + design.designer_name;
+
+        info.append(title, designer);
+        card.append(image, info);
+
+        card.addEventListener("click", () => openDesign(design));
+        grid.appendChild(card);
+      }
+    }
+
+    async function openDesign(design) {
+      selectedDesign = design;
+
+      document.getElementById("modalImage").src = design.image_url;
+      document.getElementById("modalTitle").textContent = design.title;
+      document.getElementById("modalDesigner").textContent =
+        "Created by " + design.designer_name;
+      document.getElementById("modalDescription").textContent =
+        design.description || "";
+
+      document.getElementById("ratingStatus").textContent = "";
+      document.getElementById("commentStatus").textContent = "";
+
+      modal.classList.add("active");
+
+      await loadComments(design.id);
+      await loadMyRating(design.id);
+    }
+
+    document.getElementById("closeCommunityModal")
+      .addEventListener("click", () => {
+        modal.classList.remove("active");
+        selectedDesign = null;
+      });
+
+    modal.addEventListener("click", event => {
+      if (event.target === modal) {
+        modal.classList.remove("active");
+        selectedDesign = null;
+      }
+    });
+
+    async function loadComments(designId) {
+      const list = document.getElementById("commentsList");
+      list.textContent = "Loading comments...";
+
+      const { data, error } = await client
+        .from("community_comments")
+        .select("content, created_at")
+        .eq("design_id", designId)
+        .order("created_at", { ascending: false });
+
+      list.innerHTML = "";
+
+      if (error) {
+        list.textContent = "Comments could not be loaded.";
+        console.error(error);
+        return;
+      }
+
+      if (!data || data.length === 0) {
+        list.textContent = "No comments yet.";
+        return;
+      }
+
+      data.forEach(comment => {
+        const item = document.createElement("div");
+        item.className = "community-comment";
+
+        const content = document.createElement("p");
+        content.textContent = comment.content;
+
+        item.appendChild(content);
+        list.appendChild(item);
+      });
+    }
+
+    document.getElementById("commentForm")
+      .addEventListener("submit", async event => {
+        event.preventDefault();
+
+        if (!selectedDesign) return;
+
+        const { data: { user } } = await client.auth.getUser();
+
+        if (!user) {
+          document.getElementById("commentStatus").textContent =
+            "Please sign in to comment.";
+          return;
+        }
+
+        const content = document.getElementById("commentInput").value.trim();
+
+        if (!content) return;
+
+        const { error } = await client
+          .from("community_comments")
+          .insert({
+            design_id: selectedDesign.id,
+            user_id: user.id,
+            content
+          });
+
+        if (error) {
+          document.getElementById("commentStatus").textContent =
+            "Comment could not be posted.";
+          console.error(error);
+          return;
+        }
+
+        document.getElementById("commentInput").value = "";
+        document.getElementById("commentStatus").textContent =
+          "Comment posted.";
+
+        await loadComments(selectedDesign.id);
+      });
+
+    async function loadMyRating(designId) {
+      const buttons = document.querySelectorAll("#ratingStars button");
+
+      buttons.forEach(button => button.classList.remove("selected"));
+
+      const { data: { user } } = await client.auth.getUser();
+
+      if (!user) return;
+
+      const { data } = await client
+        .from("community_ratings")
+        .select("rating")
+        .eq("design_id", designId)
+        .eq("user_id", user.id)
+        .maybeSingle();
+
+      if (data) {
+        buttons.forEach(button => {
+          if (Number(button.dataset.rating) <= data.rating) {
+            button.classList.add("selected");
+          }
+        });
+      }
+    }
+
+    document.querySelectorAll("#ratingStars button")
+      .forEach(button => {
+        button.addEventListener("click", async () => {
+          if (!selectedDesign) return;
+
+          const { data: { user } } = await client.auth.getUser();
+
+          if (!user) {
+            document.getElementById("ratingStatus").textContent =
+              "Please sign in to rate this design.";
+            return;
+          }
+
+          const rating = Number(button.dataset.rating);
+
+          const { error } = await client
+            .from("community_ratings")
+            .upsert({
+              design_id: selectedDesign.id,
+              user_id: user.id,
+              rating
+            }, {
+              onConflict: "design_id,user_id"
+            });
+
+          if (error) {
+            document.getElementById("ratingStatus").textContent =
+              "Rating could not be saved.";
+            console.error(error);
+            return;
+          }
+
+          document.getElementById("ratingStatus").textContent =
+            "Your rating has been saved.";
+
+          await loadMyRating(selectedDesign.id);
+        });
+      });
+
+    loadDesigns();
+  </script>
+
+</body>
+</html>

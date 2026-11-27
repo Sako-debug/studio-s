@@ -1,0 +1,580 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Find Your Perspective | STUDIO S</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #f5f2ec;
+      color: #25231f;
+      font-family: "DM Sans", sans-serif;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .topbar {
+      height: 86px;
+      padding: 0 7%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #dedad2;
+    }
+
+    .logo {
+      font-family: "Playfair Display", serif;
+      font-size: 35px;
+      letter-spacing: -3px;
+    }
+
+    .top-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      font-size: 10px;
+      letter-spacing: 1.7px;
+      text-transform: uppercase;
+    }
+
+    .top-links a {
+      transition: opacity .2s;
+    }
+
+    .top-links a:hover {
+      opacity: .5;
+    }
+
+    .hero {
+      min-height: 650px;
+      padding: 75px 7%;
+      display: grid;
+      grid-template-columns: .85fr 1.15fr;
+      align-items: center;
+      gap: 55px;
+    }
+
+    .eyebrow {
+      color: #9a866b;
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      margin: 25px 0;
+      font-family: "Playfair Display", serif;
+      font-size: clamp(55px, 7vw, 94px);
+      font-weight: 400;
+      line-height: .98;
+      letter-spacing: -3px;
+    }
+
+    .hero-copy {
+      max-width: 390px;
+      color: #777168;
+      font-size: 13px;
+      line-height: 2;
+    }
+
+    .text-link {
+      display: inline-block;
+      margin-top: 32px;
+      padding-bottom: 9px;
+      border-bottom: 1px solid #25231f;
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .hero-image {
+      min-height: 500px;
+      background:
+        linear-gradient(#00000008, #00000008),
+        url("https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=1400&q=85") center 35% / cover;
+    }
+
+    .section {
+      padding: 100px 7%;
+    }
+
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 30px;
+      margin-bottom: 42px;
+    }
+
+    .section-heading h2 {
+      margin-top: 14px;
+      font-family: "Playfair Display", serif;
+      font-size: clamp(37px, 5vw, 58px);
+      font-weight: 400;
+    }
+
+    .section-heading p {
+      max-width: 300px;
+      color: #777168;
+      font-size: 12px;
+      line-height: 1.8;
+    }
+
+    .aesthetic-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .aesthetic-card {
+      position: relative;
+      min-height: 390px;
+      overflow: hidden;
+      background: #ded8ce;
+    }
+
+    .aesthetic-card img {
+      width: 100%;
+      height: 390px;
+      display: block;
+      object-fit: cover;
+      transition: transform .7s;
+    }
+
+    .aesthetic-card:hover img {
+      transform: scale(1.045);
+    }
+
+    .aesthetic-label {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      padding: 50px 22px 22px;
+      color: white;
+      background: linear-gradient(transparent, #0009);
+    }
+
+    .aesthetic-label h3 {
+      font-family: "Playfair Display", serif;
+      font-size: 30px;
+      font-weight: 400;
+    }
+
+    .aesthetic-label span {
+      display: block;
+      margin-top: 7px;
+      font-size: 9px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .details-section {
+      background: #e9e4db;
+    }
+
+    .details-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 15px;
+      margin-top: 42px;
+    }
+
+    .detail-card img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .detail-card h3 {
+      margin-top: 17px;
+      font-family: "Playfair Display", serif;
+      font-size: 24px;
+      font-weight: 400;
+    }
+
+    .detail-card p {
+      margin-top: 8px;
+      color: #777168;
+      font-size: 11px;
+      line-height: 1.8;
+    }
+
+    .moodboard-grid {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr 1fr;
+      grid-template-rows: 230px 230px;
+      gap: 14px;
+      margin-top: 40px;
+    }
+
+    .moodboard-grid img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .moodboard-grid img:first-child {
+      grid-row: span 2;
+    }
+
+    .moodboard-grid img:last-child {
+      grid-column: span 2;
+    }
+
+    .create-banner {
+      padding: 100px 25px;
+      background: #292722;
+      color: #f5f2ec;
+      text-align: center;
+    }
+
+    .create-banner h2 {
+      margin: 20px 0;
+      font-family: "Playfair Display", serif;
+      font-size: clamp(42px, 6vw, 70px);
+      font-weight: 400;
+    }
+
+    .create-banner p {
+      max-width: 440px;
+      margin: 0 auto;
+      color: #c4bfb5;
+      font-size: 12px;
+      line-height: 1.9;
+    }
+
+    .create-button {
+      display: inline-block;
+      margin-top: 30px;
+      padding: 17px 28px;
+      border: 1px solid #e8e2d8;
+      color: #f5f2ec;
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      transition: .25s;
+    }
+
+    .create-button:hover {
+      background: #f5f2ec;
+      color: #292722;
+    }
+
+    footer {
+      padding: 35px 7%;
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      color: #777168;
+      font-size: 9px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    @media (max-width: 850px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding-top: 60px;
+      }
+
+      .hero-image {
+        min-height: 430px;
+      }
+
+      .aesthetic-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .details-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 560px) {
+      .topbar {
+        height: 72px;
+        padding: 0 5%;
+      }
+
+      .top-links {
+        gap: 14px;
+        font-size: 8px;
+      }
+
+      .hero {
+        padding: 55px 6%;
+      }
+
+      .hero-image {
+        min-height: 340px;
+      }
+
+      .section {
+        padding: 70px 6%;
+      }
+
+      .section-heading {
+        display: block;
+      }
+
+      .section-heading p {
+        margin-top: 18px;
+      }
+
+      .aesthetic-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .aesthetic-card,
+      .aesthetic-card img {
+        min-height: 360px;
+        height: 360px;
+      }
+
+      .details-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 22px 12px;
+      }
+
+      .detail-card img {
+        height: 180px;
+      }
+
+      .moodboard-grid {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 190px 190px 190px;
+      }
+
+      .moodboard-grid img:first-child {
+        grid-row: span 2;
+      }
+
+      .moodboard-grid img:last-child {
+        grid-column: span 2;
+      }
+
+      footer {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="topbar">
+    <a href="index.html" class="logo">S.</a>
+
+    <nav class="top-links">
+      <a href="index.html">Home</a>
+      <a href="#aesthetics">Explore</a>
+      <a href="index.html#discover">Discover</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <section class="hero">
+      <div>
+        <p class="eyebrow">The art of seeing fashion differently</p>
+
+        <h1>FIND YOUR<br>PERSPECTIVE.</h1>
+
+        <p class="hero-copy">
+          Fashion is more than what you wear.
+          It is a way of seeing the world.
+          Explore aesthetics, discover details
+          and find inspiration for your own creative vision.
+        </p>
+
+        <a href="#aesthetics" class="text-link">
+          EXPLORE THE WORLDS ↗
+        </a>
+      </div>
+
+      <div class="hero-image"></div>
+    </section>
+
+    <section class="section" id="aesthetics">
+
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">01 / Find your style</p>
+          <h2>Explore aesthetics.</h2>
+        </div>
+
+        <p>
+          Every aesthetic tells a different story.
+          Discover the styles, moods and ideas
+          that speak to you.
+        </p>
+      </div>
+
+      <div class="aesthetic-grid">
+
+        <article class="aesthetic-card">
+          <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=900&q=85" alt="Urban fashion aesthetic">
+          <div class="aesthetic-label">
+            <h3>Urban</h3>
+            <span>01 / City expression</span>
+          </div>
+        </article>
+
+        <article class="aesthetic-card">
+          <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=900&q=85" alt="Minimalist fashion aesthetic">
+          <div class="aesthetic-label">
+            <h3>Minimalist</h3>
+            <span>02 / Less, but better</span>
+          </div>
+        </article>
+
+        <article class="aesthetic-card">
+          <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=900&q=85" alt="Old money fashion aesthetic">
+          <div class="aesthetic-label">
+            <h3>Old Money</h3>
+            <span>03 / Timeless elegance</span>
+          </div>
+        </article>
+
+        <article class="aesthetic-card">
+          <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=900&q=85" alt="Avant garde fashion portrait">
+          <div class="aesthetic-label">
+            <h3>Avant-Garde</h3>
+            <span>04 / Beyond convention</span>
+          </div>
+        </article>
+
+        <article class="aesthetic-card">
+          <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=900&q=85" alt="Romantic fashion aesthetic">
+          <div class="aesthetic-label">
+            <h3>Romantic</h3>
+            <span>05 / Soft expression</span>
+          </div>
+        </article>
+
+        <article class="aesthetic-card">
+          <img src="https://images.unsplash.com/photo-1523398002811-999ca8dec234?w=900&q=85" alt="Streetwear fashion aesthetic">
+          <div class="aesthetic-label">
+            <h3>Streetwear</h3>
+            <span>06 / Everyday attitude</span>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="section details-section">
+
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">02 / Look closer</p>
+          <h2>It's all in the details.</h2>
+        </div>
+
+        <p>
+          Sometimes the smallest details
+          create the strongest statements.
+        </p>
+      </div>
+
+      <div class="details-grid">
+
+        <article class="detail-card">
+          <img src="https://images.unsplash.com/photo-1525507119028-ed4c629a60a3?w=700&q=85" alt="Fashion fabrics">
+          <h3>Textures</h3>
+          <p>Discover the character of different materials and surfaces.</p>
+        </article>
+
+        <article class="detail-card">
+          <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=700&q=85" alt="Fashion colours">
+          <h3>Colours</h3>
+          <p>Explore colour combinations, contrasts and moods.</p>
+        </article>
+
+        <article class="detail-card">
+          <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=700&q=85" alt="Fashion silhouettes">
+          <h3>Silhouettes</h3>
+          <p>Look at shapes, proportions and the structure of clothing.</p>
+        </article>
+
+        <article class="detail-card">
+          <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=700&q=85" alt="Fashion patterns">
+          <h3>Patterns</h3>
+          <p>Find inspiration in prints, repetition and visual rhythm.</p>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="section">
+
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">03 / Inspiration gallery</p>
+          <h2>A world of ideas.</h2>
+        </div>
+
+        <p>
+          Collect visual inspiration.
+          Let different perspectives shape
+          the way you think about fashion.
+        </p>
+      </div>
+
+      <div class="moodboard-grid">
+        <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=900&q=85" alt="Fashion editorial inspiration">
+        <img src="https://images.unsplash.com/photo-1525507119028-ed4c629a60a3?w=900&q=85" alt="Fashion material inspiration">
+        <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=900&q=85" alt="Fashion editorial portrait">
+        <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=1200&q=85" alt="Fashion moodboard inspiration">
+      </div>
+
+    </section>
+
+    <section class="create-banner">
+      <p class="eyebrow">04 / Your next step</p>
+
+      <h2>Your vision.<br>Your creation.</h2>
+
+      <p>
+        Inspiration is only the beginning.
+        Take what you have discovered and turn
+        your perspective into something of your own.
+      </p>
+
+      <a href="index.html#studio-view" class="create-button">
+        ENTER THE DESIGN STUDIO ↗
+      </a>
+    </section>
+
+  </main>
+
+  <footer>
+    <a href="index.html">STUDIO S</a>
+    <span>A SPACE FOR CREATIVE EXPRESSION</span>
+    <a href="index.html">BACK TO HOME ↑</a>
+  </footer>
+
+</body>
+</html>

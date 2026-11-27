@@ -1,0 +1,2429 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scratch Studio | STUDIO S</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #f6f4ef;
+  color: #292722;
+  font-family: "DM Sans", Arial, sans-serif;
+}
+
+button, input, select {
+  font-family: inherit;
+}
+
+.scratch-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px 7%;
+  border-bottom: 1px solid #e5e0d7;
+}
+
+.scratch-logo {
+  color: #292722;
+  text-decoration: none;
+  font-family: "Playfair Display", serif;
+  font-size: 30px;
+  letter-spacing: 4px;
+}
+
+.scratch-back {
+  color: #777168;
+  text-decoration: none;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.scratch-heading {
+  text-align: center;
+  padding: 42px 20px 28px;
+}
+
+.scratch-eyebrow,
+.panel-eyebrow {
+  color: #a18c6b;
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.scratch-heading h1 {
+  font-family: "Playfair Display", serif;
+  font-weight: 400;
+  font-size: clamp(36px, 5vw, 55px);
+  margin: 12px 0;
+}
+
+.scratch-heading p {
+  color: #777168;
+  font-size: 12px;
+}
+
+.editor {
+  width: min(1400px, 94%);
+  margin: 20px auto 70px;
+}
+
+.editor-toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 20px;
+  background: white;
+  border: 1px solid #e8e3da;
+}
+
+.tool-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tool-button,
+.paper-button,
+.action-button {
+  border: 1px solid #e5e0d7;
+  background: white;
+  color: #5e584e;
+  padding: 10px 13px;
+  font-size: 11px;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.tool-button:hover,
+.paper-button:hover,
+.action-button:hover {
+  border-color: #a18c6b;
+  color: #a18c6b;
+}
+
+.tool-button.active,
+.paper-button.active {
+  background: #292722;
+  color: white;
+  border-color: #292722;
+}
+
+.toolbar-divider {
+  width: 1px;
+  height: 30px;
+  background: #e5e0d7;
+  margin: 0 5px;
+}
+
+.setting {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #777168;
+  font-size: 11px;
+}
+
+.setting input[type="range"] {
+  width: 85px;
+  accent-color: #a18c6b;
+}
+
+.size-number {
+  min-width: 20px;
+  color: #292722;
+}
+
+.editor-panels {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  margin-top: 15px;
+}
+
+.panel {
+  padding: 20px;
+  background: white;
+  border: 1px solid #e8e3da;
+}
+
+.panel h3 {
+  margin: 0 0 15px;
+  font-family: "Playfair Display", serif;
+  font-weight: 400;
+  font-size: 21px;
+}
+
+.panel-eyebrow {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 9px;
+}
+
+.color-palette,
+.template-list,
+.fabric-list {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.color-swatch {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid #d8d2c8;
+  cursor: pointer;
+  padding: 0;
+}
+
+.color-swatch.active {
+  outline: 2px solid #292722;
+  outline-offset: 3px;
+}
+
+.add-color-button {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid #c9c2b7;
+  background: white;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.template-button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 10px;
+  border: 1px solid #e5e0d7;
+  background: white;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.template-dots {
+  display: flex;
+  gap: 3px;
+}
+
+.template-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.fabric-card {
+  width: 100px;
+  padding: 8px;
+  border: 1px solid #e5e0d7;
+  background: white;
+  cursor: pointer;
+  text-align: left;
+  color: #5e584e;
+  font-size: 10px;
+}
+
+.fabric-card.active {
+  border: 2px solid #a18c6b;
+  padding: 7px;
+}
+
+.fabric-preview {
+  display: block;
+  width: 100%;
+  height: 48px;
+  margin-bottom: 7px;
+  border: 1px solid rgba(0,0,0,.08);
+}
+
+.fabric-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 15px;
+}
+
+.fabric-actions button {
+  padding: 9px 12px;
+  border: 1px solid #e5e0d7;
+  background: white;
+  color: #5e584e;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.fabric-actions button.active {
+  background: #292722;
+  color: white;
+  border-color: #292722;
+}
+
+.paper-area {
+  padding: 25px;
+  margin-top: 15px;
+  background: #eae6de;
+  border: 1px solid #e8e3da;
+}
+
+.canvas-wrapper {
+  position: relative;
+  width: 100%;
+  height: 650px;
+  overflow: hidden;
+  background: white;
+  box-shadow: 0 8px 30px rgba(45,39,30,.07);
+  touch-action: none;
+}
+
+.canvas-wrapper.grid-paper {
+  background-color: white;
+  background-image:
+    linear-gradient(#e9e5dc 1px, transparent 1px),
+    linear-gradient(90deg, #e9e5dc 1px, transparent 1px);
+  background-size: 25px 25px;
+}
+
+#drawingCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  cursor: none;
+  touch-action: none;
+}
+
+.canvas-wrapper.symmetry-active::before,
+.canvas-wrapper.symmetry-active::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  background: rgba(161,140,107,.7);
+}
+
+.canvas-wrapper.symmetry-active::before {
+  width: 1px;
+  height: 100%;
+  top: 0;
+  left: 50%;
+}
+
+.canvas-wrapper.symmetry-active::after {
+  height: 1px;
+  width: 100%;
+  top: 50%;
+  left: 0;
+}
+
+#pieceLayer,
+#buttonLayer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+#pieceLayer {
+  z-index: 5;
+}
+
+#buttonLayer {
+  z-index: 6;
+}
+
+#seamLayer,
+#cutPreview {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+#seamLayer {
+  z-index: 4;
+}
+
+#cutPreview {
+  z-index: 3;
+}
+
+.fabric-piece,
+.custom-button {
+  position: absolute;
+  pointer-events: auto;
+  touch-action: none;
+  cursor: grab;
+  transform-origin: center;
+}
+
+.fabric-piece {
+  border: 1px solid rgba(65,55,42,.4);
+  box-shadow: 0 3px 10px rgba(0,0,0,.12);
+}
+
+.fabric-piece.selected,
+.custom-button.selected {
+  outline: 2px solid #a18c6b;
+  outline-offset: 4px;
+}
+
+.custom-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid rgba(0,0,0,.3);
+  box-shadow: 0 3px 8px rgba(0,0,0,.15);
+  font-weight: 600;
+}
+
+.button-hole {
+  position: absolute;
+  width: 15%;
+  height: 15%;
+  border-radius: 50%;
+  background: rgba(255,255,255,.85);
+  border: 1px solid rgba(0,0,0,.35);
+}
+
+.button-hole.one {
+  top: 30%;
+  left: 30%;
+}
+
+.button-hole.two {
+  top: 30%;
+  right: 30%;
+}
+
+.button-hole.three {
+  bottom: 30%;
+  left: 30%;
+}
+
+.button-hole.four {
+  bottom: 30%;
+  right: 30%;
+}
+
+#brushCursor {
+  position: absolute;
+  z-index: 10;
+  width: 10px;
+  height: 10px;
+  border: 1px solid #292722;
+  border-radius: 50%;
+  pointer-events: none;
+  display: none;
+  transform: translate(-50%,-50%);
+}
+
+.editor-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  padding: 15px 0;
+  color: #928a7e;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.clear-button {
+  border: none;
+  background: transparent;
+  color: #9b796e;
+  cursor: pointer;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.object-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 12px;
+  padding: 15px;
+  background: white;
+  border: 1px solid #e8e3da;
+  font-size: 11px;
+  color: #777168;
+}
+
+.object-controls input[type="range"] {
+  accent-color: #a18c6b;
+}
+
+.object-controls button {
+  border: 1px solid #e5e0d7;
+  background: white;
+  padding: 8px 12px;
+  cursor: pointer;
+  font-size: 10px;
+}
+
+.button-settings {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 12px;
+}
+
+.button-settings label {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  color: #777168;
+  font-size: 10px;
+}
+
+.button-settings select,
+.button-settings input {
+  max-width: 150px;
+  padding: 8px;
+  border: 1px solid #e5e0d7;
+  background: white;
+  color: #292722;
+}
+
+.button-settings input[type="color"] {
+  height: 34px;
+}
+
+@media (max-width: 800px) {
+  .editor-panels {
+    grid-template-columns: 1fr;
+  }
+
+  .canvas-wrapper {
+    height: 500px;
+  }
+
+  .paper-area {
+    padding: 10px;
+  }
+}
+
+
+/* =========================================
+   PREVIEW & SAVE
+========================================= */
+
+.preview-actions {
+  display: flex;
+  gap: 9px;
+  margin-left: auto;
+  flex-wrap: wrap;
+}
+
+.preview-action {
+  border: 1px solid #292722;
+  background: #292722;
+  color: white;
+  padding: 11px 17px;
+  font-size: 10px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.preview-action:hover {
+  background: #a18c6b;
+  border-color: #a18c6b;
+}
+
+.preview-action.secondary {
+  background: white;
+  color: #292722;
+  border-color: #e5e0d7;
+}
+
+.preview-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(25, 23, 20, .72);
+  padding: 25px;
+  align-items: center;
+  justify-content: center;
+}
+
+.preview-modal.open {
+  display: flex;
+}
+
+.preview-window {
+  width: min(900px, 100%);
+  max-height: 92vh;
+  overflow-y: auto;
+  background: #f6f4ef;
+  padding: 28px;
+  position: relative;
+}
+
+.preview-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.preview-header h2 {
+  font-family: "Playfair Display", serif;
+  font-weight: 400;
+  font-size: 27px;
+  margin: 0;
+}
+
+.preview-close {
+  border: 0;
+  background: transparent;
+  font-size: 25px;
+  cursor: pointer;
+  color: #777168;
+}
+
+.preview-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 22px;
+  flex-wrap: wrap;
+}
+
+.preview-tab {
+  border: 1px solid #ded8cd;
+  background: white;
+  padding: 10px 17px;
+  cursor: pointer;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.preview-tab.active {
+  background: #292722;
+  color: white;
+  border-color: #292722;
+}
+
+.preview-stage {
+  min-height: 480px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #eae6de;
+  padding: 35px;
+}
+
+.garment-preview {
+  position: relative;
+  width: min(340px, 75vw);
+  height: 410px;
+  background: #fff;
+  clip-path: polygon(
+    27% 3%, 39% 0%, 50% 7%, 61% 0%, 73% 3%,
+    100% 23%, 83% 43%, 73% 34%, 77% 100%,
+    23% 100%, 27% 34%, 17% 43%, 0 23%
+  );
+  box-shadow: 0 15px 35px rgba(0,0,0,.12);
+}
+
+.garment-preview::before {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: 39%;
+  width: 22%;
+  height: 13%;
+  border: 2px solid rgba(80,70,60,.25);
+  border-top: 0;
+  border-radius: 0 0 50% 50%;
+}
+
+.garment-artwork {
+  position: absolute;
+  inset: 0;
+  background-position: center;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  opacity: .9;
+}
+
+.garment-preview.back-view .garment-artwork {
+  transform: scaleX(-1);
+}
+
+.preview-3d {
+  transform: perspective(900px) rotateY(-17deg) rotateX(2deg);
+  box-shadow: 25px 25px 40px rgba(0,0,0,.2);
+  transition: transform .35s ease;
+}
+
+.preview-3d.back-view {
+  transform: perspective(900px) rotateY(17deg) rotateX(2deg);
+}
+
+.preview-note {
+  color: #928a7e;
+  text-align: center;
+  font-size: 10px;
+  line-height: 1.7;
+  margin: 18px auto 0;
+  max-width: 550px;
+}
+
+@media (max-width: 600px) {
+  .preview-modal {
+    padding: 10px;
+  }
+
+  .preview-window {
+    padding: 18px;
+  }
+
+  .preview-stage {
+    min-height: 390px;
+    padding: 15px;
+  }
+
+  .garment-preview {
+    height: 350px;
+  }
+
+  .preview-actions {
+    margin-left: 0;
+  }
+}
+
+.design-name-area {
+  width: min(500px, 90%);
+  margin: 0 auto 25px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.design-name-area label {
+  color: #a18c6b;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.design-name-area input {
+  border: 0;
+  border-bottom: 1px solid #d8d2c8;
+  background: transparent;
+  padding: 12px 2px;
+  font-family: "Playfair Display", serif;
+  font-size: 22px;
+  outline: none;
+  color: #292722;
+}
+
+.design-name-area input:focus {
+  border-color: #a18c6b;
+}
+
+</style>
+</head>
+
+<body>
+
+<header class="scratch-topbar">
+  <a href="./index.html" class="scratch-logo">S.</a>
+  <a href="./create.html" class="scratch-back">← Back to creation</a>
+</header>
+
+<section class="scratch-heading">
+  <p class="scratch-eyebrow">STUDIO S / DESIGN STUDIO</p>
+  <h1>Your creative space.</h1>
+  <p>Draw, experiment with fabrics and create your own details.</p>
+</section>
+
+
+<div class="design-name-area">
+  <label for="designName">DESIGN NAME</label>
+  <input
+    type="text"
+    id="designName"
+    placeholder="Untitled Collection"
+    maxlength="50"
+  >
+</div>
+
+<main class="editor">
+
+  <div class="editor-toolbar">
+      
+    <div class="tool-group">
+      <button class="tool-button active" id="brushTool">✎ Brush</button>
+      <button class="tool-button" id="eraserTool">▱ Eraser</button>
+      <button class="tool-button" id="symmetryTool">◇ Symmetry</button>
+<button class="tool-button" id="undoButton">↶ Undo</button>
+<button class="tool-button" id="redoButton">↷ Redo</button>
+
+      
+<div class="preview-actions">
+  <button class="preview-action secondary" id="openPreview">
+    2D / 3D Preview
+  </button>
+
+  <button class="preview-action" id="saveDesign">
+    Save design ↗
+  </button>
+</div>
+
+    </div>
+
+<button class="preview-action secondary" id="exportDesign">
+  Export PNG ↓
+</button>
+
+    <div class="toolbar-divider"></div>
+
+    <div class="tool-group">
+      <span class="setting">Paper:</span>
+      <button class="paper-button active" id="blankPaper">Blank</button>
+      <button class="paper-button" id="gridPaper">Grid</button>
+    </div>
+
+    <div class="toolbar-divider"></div>
+
+    <div class="setting">
+      <label for="brushSize">Brush</label>
+      <input type="range" id="brushSize" min="1" max="80" value="5">
+      <span id="brushSizeValue" class="size-number">5</span>
+    </div>
+
+    <div class="setting">
+      <label for="eraserSize">Eraser</label>
+      <input type="range" id="eraserSize" min="1" max="100" value="15">
+      <span id="eraserSizeValue" class="size-number">15</span>
+    </div>
+
+  </div>
+
+  <div class="editor-panels">
+
+    <section class="panel">
+      <span class="panel-eyebrow">Your palette</span>
+      <h3>Colors & templates</h3>
+      <div id="colorPalette" class="color-palette"></div>
+      <input type="color" id="colorPicker" value="#171717" style="margin-top:12px">
+      <div style="height:15px"></div>
+      <span class="panel-eyebrow">Color templates</span>
+      <div id="templateList" class="template-list"></div>
+    </section>
+
+    <section class="panel">
+      <span class="panel-eyebrow">Material library</span>
+      <h3>Choose your fabric</h3>
+      <div class="fabric-list" id="fabricList"></div>
+
+      <div class="fabric-actions">
+        <button id="fabricPaintMode" class="active">Use as drawing texture</button>
+        <button id="fabricCutMode">Cut a fabric piece</button>
+        <button id="needleMode">✧ Sewing needle</button>
+      </div>
+
+      <p id="fabricHelp" style="font-size:11px;color:#928a7e;line-height:1.7;margin-bottom:0">
+        Choose a fabric and draw on your canvas to use its texture.
+      </p>
+    </section>
+
+    <section class="panel">
+      <span class="panel-eyebrow">Custom details</span>
+      <h3>Create your own buttons</h3>
+
+      <div class="button-settings">
+        <label>
+          Shape
+          <select id="buttonShape">
+            <option value="circle">Round</option>
+            <option value="square">Square</option>
+            <option value="oval">Oval</option>
+            <option value="diamond">Diamond</option>
+          </select>
+        </label>
+
+        <label>
+          Material
+          <select id="buttonMaterial">
+            <option value="plastic">Plastic</option>
+            <option value="metal">Metal</option>
+            <option value="wood">Wood</option>
+            <option value="pearl">Pearl</option>
+          </select>
+        </label>
+
+        <label>
+          Color
+          <input type="color" id="buttonColor" value="#b7a18a">
+        </label>
+
+        <label>
+          Size
+          <input type="range" id="buttonSize" min="15" max="90" value="38">
+        </label>
+
+        <label>
+          Holes
+          <select id="buttonHoles">
+            <option value="2">2 holes</option>
+            <option value="4">4 holes</option>
+            <option value="0">No holes</option>
+          </select>
+        </label>
+
+        <label>
+          Detail
+          <select id="buttonDetail">
+            <option value="">None</option>
+            <option value="✦">Star</option>
+            <option value="S">S</option>
+            <option value="＋">Plus</option>
+            <option value="◆">Diamond</option>
+          </select>
+        </label>
+
+        <button class="action-button" id="addButton">＋ Add button</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <span class="panel-eyebrow">Object editing</span>
+      <h3>Selected element</h3>
+      <div class="object-controls" style="margin:0;padding:0;border:0">
+        <label for="objectRotation">Rotation</label>
+        <input type="range" id="objectRotation" min="0" max="360" value="0">
+        <span id="rotationValue">0°</span>
+        <button id="copyObject">Copy</button>
+        <button id="deleteObject">Delete</button>
+        <button id="sewObjects">Sew selected pieces</button>
+      </div>
+      <p style="font-size:10px;color:#928a7e;line-height:1.6">
+        Select a fabric piece or button on the canvas to move, rotate, copy or delete it.
+        To sew, activate the needle and select two fabric pieces.
+      </p>
+    </section>
+
+  </div>
+
+  <div class="paper-area">
+    <div class="canvas-wrapper" id="canvasWrapper">
+
+      <canvas id="drawingCanvas"></canvas>
+
+      <svg id="cutPreview"></svg>
+      <svg id="seamLayer"></svg>
+
+      <div id="pieceLayer"></div>
+      <div id="buttonLayer"></div>
+
+      <div id="brushCursor"></div>
+
+    </div>
+  </div>
+
+  <div class="editor-footer">
+    <span>STUDIO S — YOUR CREATIVE SPACE</span>
+    <button class="clear-button" id="clearCanvas">CLEAR CANVAS ↗</button>
+  </div>
+
+<!-- DESIGN PREVIEW MODAL -->
+
+<div class="preview-modal" id="previewModal">
+  <div class="preview-window">
+
+    <div class="preview-header">
+      <h2>Design Preview</h2>
+      <button class="preview-close" id="closePreview">×</button>
+    </div>
+
+    <div class="preview-tabs">
+      <button class="preview-tab active" data-view="front">
+        2D FRONT
+      </button>
+
+      <button class="preview-tab" data-view="back">
+        2D BACK
+      </button>
+
+      <button class="preview-tab" data-view="3d">
+        3D VIEW
+      </button>
+    </div>
+
+    <div class="preview-stage">
+      <div class="garment-preview" id="garmentPreview">
+        <div class="garment-artwork" id="garmentArtwork"></div>
+      </div>
+    </div>
+
+    <p class="preview-note">
+      Preview of your canvas artwork on a garment silhouette.
+      The 3D view is a visual perspective mock-up, not a
+      freely rotatable 3D garment model.
+    </p>
+
+  </div>
+</div>
+
+</main>
+
+<script>
+/* =========================================
+   ELEMENTS
+========================================= */
+
+const canvas = document.getElementById("drawingCanvas");
+const ctx = canvas.getContext("2d");
+const wrapper = document.getElementById("canvasWrapper");
+
+const brushTool = document.getElementById("brushTool");
+const eraserTool = document.getElementById("eraserTool");
+const symmetryTool = document.getElementById("symmetryTool");
+
+const brushSize = document.getElementById("brushSize");
+const eraserSize = document.getElementById("eraserSize");
+
+const brushSizeValue = document.getElementById("brushSizeValue");
+const eraserSizeValue = document.getElementById("eraserSizeValue");
+
+const colorPalette = document.getElementById("colorPalette");
+const colorPicker = document.getElementById("colorPicker");
+const templateList = document.getElementById("templateList");
+
+const fabricList = document.getElementById("fabricList");
+const fabricPaintMode = document.getElementById("fabricPaintMode");
+const fabricCutMode = document.getElementById("fabricCutMode");
+const needleMode = document.getElementById("needleMode");
+const fabricHelp = document.getElementById("fabricHelp");
+
+const pieceLayer = document.getElementById("pieceLayer");
+const buttonLayer = document.getElementById("buttonLayer");
+const seamLayer = document.getElementById("seamLayer");
+const cutPreview = document.getElementById("cutPreview");
+const brushCursor = document.getElementById("brushCursor");
+
+const objectRotation = document.getElementById("objectRotation");
+const rotationValue = document.getElementById("rotationValue");
+
+/* =========================================
+   STATE
+========================================= */
+
+let currentTool = "brush";
+let symmetryEnabled = false;
+let drawing = false;
+let cutting = false;
+let cutPoints = [];
+
+let lastX = 0;
+let lastY = 0;
+
+let currentColor = "#171717";
+let colors = ["#171717", "#B7A18A", "#D8C7B5", "#87958B"];
+let activeColorIndex = 0;
+
+let selectedFabric = "denim";
+let fabricMode = "paint";
+
+let selectedObject = null;
+let selectedPiecesForSewing = [];
+
+let pieces = [];
+let buttons = [];
+let seams = [];
+
+let objectCounter = 0;
+
+const COLOR_STORAGE_KEY = "studioS_scratch_colors_v2";
+
+/* =========================================
+   FABRIC DEFINITIONS
+========================================= */
+
+const fabrics = {
+  denim: {
+    name: "Denim",
+    base: "#53677a",
+    lines: "denim"
+  },
+  cotton: {
+    name: "Cotton",
+    base: "#e6dfd2",
+    lines: "cotton"
+  },
+  linen: {
+    name: "Linen",
+    base: "#c9b99d",
+    lines: "linen"
+  },
+  satin: {
+    name: "Satin",
+    base: "#b9a0a5",
+    lines: "satin"
+  },
+  velvet: {
+    name: "Velvet",
+    base: "#594454",
+    lines: "velvet"
+  },
+  leather: {
+    name: "Leather",
+    base: "#75513d",
+    lines: "leather"
+  }
+};
+
+const patterns = {};
+
+/* =========================================
+   COLOR TEMPLATES
+========================================= */
+
+const colorTemplates = [
+  {
+    name: "Neutral",
+    colors: ["#171717", "#B7A18A", "#D8C7B5", "#87958B"]
+  },
+  {
+    name: "Earth",
+    colors: ["#604B3D", "#A66F4D", "#C5A77D", "#D9C8A9"]
+  },
+  {
+    name: "Pastel",
+    colors: ["#E6BFC5", "#D8C8E8", "#B9D5D0", "#F0DDAE"]
+  },
+  {
+    name: "Classic",
+    colors: ["#172B4D", "#9E3030", "#D5B45B", "#F1EEE6"]
+  }
+];
+
+/* =========================================
+   CANVAS RESIZE
+========================================= */
+
+function resizeCanvas() {
+  const oldCanvas = document.createElement("canvas");
+  oldCanvas.width = canvas.width;
+  oldCanvas.height = canvas.height;
+
+  if (oldCanvas.width && oldCanvas.height) {
+    oldCanvas.getContext("2d").drawImage(canvas, 0, 0);
+  }
+
+  const rect = wrapper.getBoundingClientRect();
+  const ratio = window.devicePixelRatio || 1;
+
+  canvas.width = rect.width * ratio;
+  canvas.height = rect.height * ratio;
+
+  ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+
+  if (oldCanvas.width && oldCanvas.height) {
+    ctx.drawImage(
+      oldCanvas,
+      0, 0,
+      oldCanvas.width,
+      oldCanvas.height,
+      0, 0,
+      rect.width,
+      rect.height
+    );
+  }
+
+  updateSeams();
+}
+
+window.addEventListener("load", resizeCanvas);
+
+window.addEventListener("resize", () => {
+  resizeCanvas();
+});
+
+/* =========================================
+   COLOR PALETTE
+========================================= */
+
+function saveColors() {
+  try {
+    localStorage.setItem(COLOR_STORAGE_KEY, JSON.stringify(colors));
+  } catch (error) {
+    console.warn("Colors could not be saved.", error);
+  }
+}
+
+function loadColors() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(COLOR_STORAGE_KEY));
+
+    if (
+      Array.isArray(saved) &&
+      saved.length >= 1 &&
+      saved.every(color => /^#[0-9a-fA-F]{6}$/.test(color))
+    ) {
+      colors = saved;
+    }
+  } catch (error) {
+    console.warn("Colors could not be loaded.", error);
+  }
+}
+
+function renderPalette() {
+  colorPalette.innerHTML = "";
+
+  colors.forEach((color, index) => {
+    const swatch = document.createElement("button");
+
+    swatch.type = "button";
+    swatch.className = "color-swatch";
+    swatch.style.backgroundColor = color;
+
+    if (index === activeColorIndex) {
+      swatch.classList.add("active");
+    }
+
+    swatch.addEventListener("click", () => {
+      activeColorIndex = index;
+      currentColor = colors[index];
+      renderPalette();
+    });
+
+    swatch.addEventListener("dblclick", () => {
+      activeColorIndex = index;
+      colorPicker.value = colors[index];
+      colorPicker.click();
+    });
+
+    colorPalette.appendChild(swatch);
+  });
+
+  const add = document.createElement("button");
+  add.type = "button";
+  add.className = "add-color-button";
+  add.textContent = "+";
+
+  add.addEventListener("click", () => {
+    colors.push("#171717");
+    activeColorIndex = colors.length - 1;
+    currentColor = colors[activeColorIndex];
+    renderPalette();
+    colorPicker.value = currentColor;
+    colorPicker.click();
+  });
+
+  colorPalette.appendChild(add);
+}
+
+colorPicker.addEventListener("input", () => {
+  colors[activeColorIndex] = colorPicker.value;
+  currentColor = colorPicker.value;
+  saveColors();
+  renderPalette();
+});
+
+/* =========================================
+   COLOR TEMPLATES
+========================================= */
+
+function renderTemplates() {
+  templateList.innerHTML = "";
+
+  colorTemplates.forEach(template => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "template-button";
+
+    const dots = document.createElement("span");
+    dots.className = "template-dots";
+
+    template.colors.forEach(color => {
+      const dot = document.createElement("span");
+      dot.className = "template-dot";
+      dot.style.backgroundColor = color;
+      dots.appendChild(dot);
+    });
+
+    const name = document.createElement("span");
+    name.textContent = template.name;
+
+    button.append(dots, name);
+
+    button.addEventListener("click", () => {
+      colors = [...template.colors];
+      activeColorIndex = 0;
+      currentColor = colors[0];
+      colorPicker.value = currentColor;
+      saveColors();
+      renderPalette();
+    });
+
+    templateList.appendChild(button);
+  });
+}
+
+/* =========================================
+   FABRIC TEXTURE GENERATOR
+========================================= */
+
+function createFabricPattern(fabricId) {
+  const fabric = fabrics[fabricId];
+
+  const tile = document.createElement("canvas");
+  tile.width = 120;
+  tile.height = 120;
+
+  const t = tile.getContext("2d");
+
+  t.fillStyle = fabric.base;
+  t.fillRect(0, 0, 120, 120);
+
+  if (fabric.lines === "denim") {
+    t.strokeStyle = "rgba(255,255,255,.20)";
+    t.lineWidth = 1;
+
+    for (let i = -120; i < 240; i += 7) {
+      t.beginPath();
+      t.moveTo(i, 0);
+      t.lineTo(i + 120, 120);
+      t.stroke();
+    }
+
+    t.strokeStyle = "rgba(20,30,45,.18)";
+
+    for (let i = -120; i < 240; i += 7) {
+      t.beginPath();
+      t.moveTo(i, 120);
+      t.lineTo(i + 120, 0);
+      t.stroke();
+    }
+  }
+
+  if (fabric.lines === "cotton") {
+    t.strokeStyle = "rgba(100,90,75,.12)";
+    t.lineWidth = 1;
+
+    for (let i = 0; i < 120; i += 5) {
+      t.beginPath();
+      t.moveTo(i, 0);
+      t.lineTo(i, 120);
+      t.stroke();
+
+      t.beginPath();
+      t.moveTo(0, i);
+      t.lineTo(120, i);
+      t.stroke();
+    }
+  }
+
+  if (fabric.lines === "linen") {
+    t.strokeStyle = "rgba(80,65,45,.18)";
+
+    for (let i = 0; i < 120; i += 4) {
+      t.beginPath();
+      t.moveTo(i, 0);
+      t.lineTo(i + 3, 120);
+      t.stroke();
+
+      t.beginPath();
+      t.moveTo(0, i);
+      t.lineTo(120, i + 2);
+      t.stroke();
+    }
+  }
+
+  if (fabric.lines === "satin") {
+    const gradient = t.createLinearGradient(0, 0, 120, 120);
+    gradient.addColorStop(0, "rgba(255,255,255,.45)");
+    gradient.addColorStop(.5, "rgba(255,255,255,0)");
+    gradient.addColorStop(1, "rgba(60,40,50,.22)");
+
+    t.fillStyle = gradient;
+    t.fillRect(0, 0, 120, 120);
+  }
+
+  if (fabric.lines === "velvet") {
+    for (let i = 0; i < 120; i += 3) {
+      t.fillStyle = i % 2
+        ? "rgba(255,255,255,.035)"
+        : "rgba(0,0,0,.04)";
+
+      t.fillRect(i, 0, 2, 120);
+    }
+  }
+
+  if (fabric.lines === "leather") {
+    t.strokeStyle = "rgba(30,15,5,.16)";
+    t.lineWidth = 1;
+
+    for (let i = 0; i < 50; i++) {
+      const x = Math.random() * 120;
+      const y = Math.random() * 120;
+
+      t.beginPath();
+      t.ellipse(x, y, 2 + Math.random() * 4, 1 + Math.random() * 3, 0, 0, Math.PI * 2);
+      t.stroke();
+    }
+
+    t.strokeStyle = "rgba(255,255,255,.12)";
+    t.strokeRect(2, 2, 116, 116);
+  }
+
+  patterns[fabricId] = ctx.createPattern(tile, "repeat");
+
+  return tile;
+}
+
+function getFabricBackground(fabricId) {
+  if (!patterns[fabricId]) {
+    createFabricPattern(fabricId);
+  }
+
+  return `url(${createFabricPattern(fabricId).toDataURL()})`;
+}
+
+/* =========================================
+   FABRIC LIBRARY
+========================================= */
+
+function renderFabrics() {
+  fabricList.innerHTML = "";
+
+  Object.entries(fabrics).forEach(([id, fabric]) => {
+    const card = document.createElement("button");
+    card.type = "button";
+    card.className = "fabric-card";
+
+    if (id === selectedFabric) {
+      card.classList.add("active");
+    }
+
+    const preview = document.createElement("span");
+    preview.className = "fabric-preview";
+    preview.style.backgroundImage = getFabricBackground(id);
+    preview.style.backgroundSize = "60px 60px";
+
+    const name = document.createElement("span");
+    name.textContent = fabric.name;
+
+    card.append(preview, name);
+
+    card.addEventListener("click", () => {
+      selectedFabric = id;
+      renderFabrics();
+    });
+
+    fabricList.appendChild(card);
+  });
+}
+
+/* =========================================
+   TOOL MODES
+========================================= */
+
+function setTool(tool) {
+  currentTool = tool;
+
+  document.querySelectorAll(".tool-button").forEach(button => {
+    button.classList.remove("active");
+  });
+
+  if (tool === "brush") brushTool.classList.add("active");
+  if (tool === "eraser") eraserTool.classList.add("active");
+  if (tool === "symmetry") symmetryTool.classList.add("active");
+
+  fabricPaintMode.classList.toggle("active", tool === "brush" && fabricMode === "paint");
+  fabricCutMode.classList.toggle("active", tool === "cut");
+  needleMode.classList.toggle("active", tool === "needle");
+
+  if (tool === "brush") {
+    fabricHelp.textContent = fabricMode === "paint"
+      ? "Draw on the canvas to apply the selected fabric texture."
+      : "Choose a fabric and draw a freeform outline to cut a piece.";
+  }
+
+  if (tool === "cut") {
+    fabricHelp.textContent = "Draw a closed freeform shape on the canvas. It becomes a movable fabric piece.";
+  }
+
+  if (tool === "needle") {
+    fabricHelp.textContent = "Click two fabric pieces on the canvas, then press 'Sew selected pieces'.";
+  }
+
+  if (tool === "eraser") {
+    fabricHelp.textContent = "Erase parts of your drawing.";
+  }
+}
+
+brushTool.addEventListener("click", () => {
+  fabricMode = "paint";
+  setTool("brush");
+});
+
+eraserTool.addEventListener("click", () => {
+  setTool("eraser");
+});
+
+symmetryTool.addEventListener("click", () => {
+  symmetryEnabled = !symmetryEnabled;
+  wrapper.classList.toggle("symmetry-active", symmetryEnabled);
+  symmetryTool.classList.toggle("active", symmetryEnabled);
+  setTool("brush");
+});
+
+fabricPaintMode.addEventListener("click", () => {
+  fabricMode = "paint";
+  setTool("brush");
+});
+
+fabricCutMode.addEventListener("click", () => {
+  fabricMode = "cut";
+  setTool("cut");
+});
+
+needleMode.addEventListener("click", () => {
+  setTool("needle");
+});
+
+/* =========================================
+   SIZE CONTROLS
+========================================= */
+
+brushSize.addEventListener("input", () => {
+  brushSizeValue.textContent = brushSize.value;
+  updateCursorSize();
+});
+
+eraserSize.addEventListener("input", () => {
+  eraserSizeValue.textContent = eraserSize.value;
+  updateCursorSize();
+});
+
+function updateCursorSize() {
+  const size = currentTool === "eraser"
+    ? Number(eraserSize.value)
+    : Number(brushSize.value);
+
+  brushCursor.style.width = size + "px";
+  brushCursor.style.height = size + "px";
+}
+
+/* =========================================
+   DRAWING HELPERS
+========================================= */
+
+function getPosition(event) {
+  const rect = canvas.getBoundingClientRect();
+
+  return {
+    x: event.clientX - rect.left,
+    y: event.clientY - rect.top
+  };
+}
+
+function getSymmetryPoints(x, y) {
+  if (!symmetryEnabled) {
+    return [{x, y}];
+  }
+
+  const width = wrapper.clientWidth;
+  const height = wrapper.clientHeight;
+
+  return [
+    {x, y},
+    {x: width - x, y},
+    {x, y: height - y},
+    {x: width - x, y: height - y}
+  ];
+}
+
+function applyBrushStyle() {
+  if (fabricMode === "paint" && currentTool === "brush") {
+    if (!patterns[selectedFabric]) {
+      createFabricPattern(selectedFabric);
+    }
+
+    ctx.strokeStyle = patterns[selectedFabric];
+    ctx.fillStyle = patterns[selectedFabric];
+  } else {
+    ctx.strokeStyle = currentColor;
+    ctx.fillStyle = currentColor;
+  }
+
+  if (currentTool === "eraser") {
+    ctx.globalCompositeOperation = "destination-out";
+  } else {
+    ctx.globalCompositeOperation = "source-over";
+  }
+}
+
+function startDrawing(event) {
+  if (currentTool === "needle") return;
+
+  if (currentTool === "cut") {
+    startCutting(event);
+    return;
+  }
+
+  drawing = true;
+  canvas.setPointerCapture(event.pointerId);
+
+  const pos = getPosition(event);
+  lastX = pos.x;
+  lastY = pos.y;
+
+  applyBrushStyle();
+
+  const size = currentTool === "eraser"
+    ? Number(eraserSize.value)
+    : Number(brushSize.value);
+
+  getSymmetryPoints(pos.x, pos.y).forEach(point => {
+    ctx.beginPath();
+    ctx.arc(point.x, point.y, size / 2, 0, Math.PI * 2);
+    ctx.fill();
+  });
+}
+
+function draw(event) {
+  if (!drawing) return;
+
+  const pos = getPosition(event);
+
+  applyBrushStyle();
+
+  ctx.lineWidth = currentTool === "eraser"
+    ? Number(eraserSize.value)
+    : Number(brushSize.value);
+
+  ctx.lineCap = "round";
+  ctx.lineJoin = "round";
+
+  const previous = getSymmetryPoints(lastX, lastY);
+  const current = getSymmetryPoints(pos.x, pos.y);
+
+  current.forEach((point, index) => {
+    ctx.beginPath();
+    ctx.moveTo(previous[index].x, previous[index].y);
+    ctx.lineTo(point.x, point.y);
+    ctx.stroke();
+  });
+
+  lastX = pos.x;
+  lastY = pos.y;
+}
+
+
+function stopDrawing() {
+  if (drawing) {
+    saveDrawingState();
+  }
+
+  drawing = false;
+  ctx.beginPath();
+  ctx.globalCompositeOperation = "source-over";
+}
+
+
+canvas.addEventListener("pointerdown", startDrawing);
+canvas.addEventListener("pointermove", draw);
+canvas.addEventListener("pointerup", stopDrawing);
+canvas.addEventListener("pointercancel", stopDrawing);
+canvas.addEventListener("lostpointercapture", stopDrawing);
+
+/* =========================================
+   CIRCULAR BRUSH CURSOR
+========================================= */
+
+wrapper.addEventListener("pointermove", event => {
+  const rect = wrapper.getBoundingClientRect();
+
+  brushCursor.style.left = (event.clientX - rect.left) + "px";
+  brushCursor.style.top = (event.clientY - rect.top) + "px";
+
+  brushCursor.style.display =
+    currentTool === "brush" || currentTool === "eraser"
+      ? "block"
+      : "none";
+});
+
+wrapper.addEventListener("pointerleave", () => {
+  brushCursor.style.display = "none";
+});
+
+/* =========================================
+   FREEFORM FABRIC CUTTING
+========================================= */
+
+function startCutting(event) {
+  cutting = true;
+  cutPoints = [];
+
+  canvas.setPointerCapture(event.pointerId);
+
+  const pos = getPosition(event);
+  cutPoints.push(pos);
+
+  drawCutPreview();
+}
+
+function continueCutting(event) {
+  if (!cutting) return;
+
+  const pos = getPosition(event);
+  cutPoints.push(pos);
+
+  drawCutPreview();
+}
+
+function drawCutPreview() {
+  if (cutPoints.length < 2) return;
+
+  const points = cutPoints.map(p => `${p.x},${p.y}`).join(" ");
+
+  cutPreview.innerHTML = `
+    <polyline
+      points="${points}"
+      fill="rgba(161,140,107,.12)"
+      stroke="#a18c6b"
+      stroke-width="2"
+      stroke-dasharray="6 4"
+    />
+  `;
+}
+
+function finishCutting() {
+  if (!cutting) return;
+
+  cutting = false;
+  cutPreview.innerHTML = "";
+
+  if (cutPoints.length < 3) {
+    cutPoints = [];
+    return;
+  }
+
+  createFabricPiece(cutPoints);
+  cutPoints = [];
+}
+
+canvas.addEventListener("pointermove", event => {
+  if (currentTool === "cut") {
+    continueCutting(event);
+  }
+});
+
+canvas.addEventListener("pointerup", finishCutting);
+canvas.addEventListener("pointercancel", finishCutting);
+
+function createFabricPiece(points) {
+  const xs = points.map(p => p.x);
+  const ys = points.map(p => p.y);
+
+  const minX = Math.min(...xs);
+  const minY = Math.min(...ys);
+  const maxX = Math.max(...xs);
+  const maxY = Math.max(...ys);
+
+  const width = Math.max(20, maxX - minX);
+  const height = Math.max(20, maxY - minY);
+
+  const normalized = points.map(p => {
+    const x = ((p.x - minX) / width) * 100;
+    const y = ((p.y - minY) / height) * 100;
+    return `${x}% ${y}%`;
+  }).join(", ");
+
+  const piece = document.createElement("div");
+
+  piece.className = "fabric-piece";
+  piece.dataset.id = "piece-" + (++objectCounter);
+  piece.dataset.type = "piece";
+
+  piece.style.left = minX + "px";
+  piece.style.top = minY + "px";
+  piece.style.width = width + "px";
+  piece.style.height = height + "px";
+  piece.style.backgroundImage = getFabricBackground(selectedFabric);
+  piece.style.backgroundSize = "70px 70px";
+  piece.style.clipPath = `polygon(${normalized})`;
+
+  const data = {
+    id: piece.dataset.id,
+    element: piece,
+    type: "piece",
+    rotation: 0,
+    x: minX,
+    y: minY,
+    width,
+    height,
+    fabric: selectedFabric
+  };
+
+  pieces.push(data);
+  pieceLayer.appendChild(piece);
+
+  enableObjectInteraction(piece, data);
+  selectObject(data);
+}
+
+/* =========================================
+   OBJECT SELECTION & DRAGGING
+========================================= */
+
+function enableObjectInteraction(element, data) {
+  element.addEventListener("pointerdown", event => {
+    event.stopPropagation();
+
+    if (currentTool === "needle" && data.type === "piece") {
+      toggleSewingSelection(data);
+      return;
+    }
+
+    selectObject(data);
+
+    const startX = event.clientX;
+    const startY = event.clientY;
+
+    const originalX = data.x;
+    const originalY = data.y;
+
+    element.setPointerCapture(event.pointerId);
+
+    function move(moveEvent) {
+      data.x = originalX + moveEvent.clientX - startX;
+      data.y = originalY + moveEvent.clientY - startY;
+
+      element.style.left = data.x + "px";
+      element.style.top = data.y + "px";
+
+      updateSeams();
+    }
+
+    function end() {
+      element.removeEventListener("pointermove", move);
+      element.removeEventListener("pointerup", end);
+      element.removeEventListener("pointercancel", end);
+    }
+
+    element.addEventListener("pointermove", move);
+    element.addEventListener("pointerup", end);
+    element.addEventListener("pointercancel", end);
+  });
+}
+
+function selectObject(data) {
+  document.querySelectorAll(".fabric-piece, .custom-button").forEach(element => {
+    element.classList.remove("selected");
+  });
+
+  selectedObject = data;
+
+  if (data) {
+    data.element.classList.add("selected");
+    objectRotation.value = data.rotation || 0;
+    rotationValue.textContent = (data.rotation || 0) + "°";
+  }
+}
+
+/* =========================================
+   ROTATION
+========================================= */
+
+objectRotation.addEventListener("input", () => {
+  if (!selectedObject) return;
+
+  selectedObject.rotation = Number(objectRotation.value);
+
+  selectedObject.element.style.transform =
+    `rotate(${selectedObject.rotation}deg)`;
+
+  rotationValue.textContent = selectedObject.rotation + "°";
+
+  updateSeams();
+});
+
+/* =========================================
+   SEWING NEEDLE
+========================================= */
+
+function toggleSewingSelection(data) {
+  const index = selectedPiecesForSewing.findIndex(
+    item => item.id === data.id
+  );
+
+  if (index !== -1) {
+    selectedPiecesForSewing.splice(index, 1);
+    data.element.classList.remove("selected");
+    return;
+  }
+
+  if (selectedPiecesForSewing.length >= 2) {
+    selectedPiecesForSewing.forEach(piece => {
+      piece.element.classList.remove("selected");
+    });
+    selectedPiecesForSewing = [];
+  }
+
+  selectedPiecesForSewing.push(data);
+  data.element.classList.add("selected");
+
+  if (selectedPiecesForSewing.length === 2) {
+    sewSelectedPieces();
+  } else {
+    fabricHelp.textContent =
+      "Select the second fabric piece. Both pieces will automatically be joined.";
+  }
+}
+function sewSelectedPieces() {
+  if (selectedPiecesForSewing.length !== 2) {
+    alert("Please select exactly two fabric pieces with the needle tool.");
+    return;
+  }
+
+  const [first, second] = selectedPiecesForSewing;
+
+  seams.push({
+    id: "seam-" + (++objectCounter),
+    first: first.id,
+    second: second.id
+  });
+
+  selectedPiecesForSewing.forEach(piece => {
+    piece.element.classList.remove("selected");
+  });
+
+  selectedPiecesForSewing = [];
+
+  updateSeams();
+
+  fabricHelp.textContent = "The two fabric pieces are now connected with a visible stitch seam.";
+}
+
+function updateSeams() {
+  seamLayer.innerHTML = "";
+
+  seams.forEach(seam => {
+    const first = pieces.find(piece => piece.id === seam.first);
+    const second = pieces.find(piece => piece.id === seam.second);
+
+    if (!first || !second) return;
+
+    const x1 = first.x + first.width / 2;
+    const y1 = first.y + first.height / 2;
+    const x2 = second.x + second.width / 2;
+    const y2 = second.y + second.height / 2;
+
+    const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+
+    line.setAttribute("x1", x1);
+    line.setAttribute("y1", y1);
+    line.setAttribute("x2", x2);
+    line.setAttribute("y2", y2);
+    line.setAttribute("stroke", "#8b6f52");
+    line.setAttribute("stroke-width", "3");
+    line.setAttribute("stroke-dasharray", "3 5");
+    line.setAttribute("stroke-linecap", "round");
+
+    seamLayer.appendChild(line);
+  });
+}
+
+/* =========================================
+   BUTTON DESIGNER
+========================================= */
+
+function addCustomButton() {
+  const shape = document.getElementById("buttonShape").value;
+  const material = document.getElementById("buttonMaterial").value;
+  const color = document.getElementById("buttonColor").value;
+  const size = Number(document.getElementById("buttonSize").value);
+  const holes = Number(document.getElementById("buttonHoles").value);
+  const detail = document.getElementById("buttonDetail").value;
+
+  const button = document.createElement("div");
+
+  button.className = "custom-button";
+  button.dataset.id = "button-" + (++objectCounter);
+  button.dataset.type = "button";
+
+  button.style.width = size + "px";
+  button.style.height = size + "px";
+  button.style.left = "50%";
+  button.style.top = "50%";
+  button.style.marginLeft = -(size / 2) + "px";
+  button.style.marginTop = -(size / 2) + "px";
+
+  if (shape === "circle") {
+    button.style.borderRadius = "50%";
+  }
+
+  if (shape === "square") {
+    button.style.borderRadius = "5px";
+  }
+
+  if (shape === "oval") {
+    button.style.borderRadius = "50%";
+    button.style.width = size * 1.4 + "px";
+  }
+
+  if (shape === "diamond") {
+    button.style.borderRadius = "4px";
+    button.style.transform = "rotate(45deg)";
+  }
+
+  if (material === "metal") {
+    button.style.background = `linear-gradient(135deg, #eee, ${color}, #777)`;
+    button.style.borderColor = "#777";
+  } else if (material === "wood") {
+    button.style.background = `repeating-linear-gradient(0deg, ${color}, ${color} 5px, #795b43 6px)`;
+  } else if (material === "pearl") {
+    button.style.background = `radial-gradient(circle at 30% 25%, white, ${color}, #887c83)`;
+  } else {
+    button.style.background = color;
+  }
+
+  if (detail) {
+    const symbol = document.createElement("span");
+    symbol.textContent = detail;
+    symbol.style.position = "relative";
+    symbol.style.zIndex = "2";
+    symbol.style.color = "#292722";
+    button.appendChild(symbol);
+  }
+
+  if (holes === 2) {
+    const hole1 = document.createElement("span");
+    hole1.className = "button-hole one";
+
+    const hole2 = document.createElement("span");
+    hole2.className = "button-hole two";
+
+    button.append(hole1, hole2);
+  }
+
+  if (holes === 4) {
+    ["one", "two", "three", "four"].forEach(position => {
+      const hole = document.createElement("span");
+      hole.className = "button-hole " + position;
+      button.appendChild(hole);
+    });
+  }
+
+  const data = {
+    id: button.dataset.id,
+    element: button,
+    type: "button",
+    rotation: 0,
+    x: wrapper.clientWidth / 2 - size / 2,
+    y: wrapper.clientHeight / 2 - size / 2,
+    width: size,
+    height: size
+  };
+
+  button.style.left = data.x + "px";
+  button.style.top = data.y + "px";
+  button.style.margin = "0";
+
+  buttons.push(data);
+  buttonLayer.appendChild(button);
+
+  enableObjectInteraction(button, data);
+  selectObject(data);
+}
+
+document.getElementById("addButton").addEventListener("click", addCustomButton);
+
+/* =========================================
+   COPY & DELETE OBJECTS
+========================================= */
+
+document.getElementById("deleteObject").addEventListener("click", () => {
+  if (!selectedObject) return;
+
+  const data = selectedObject;
+
+  data.element.remove();
+
+  if (data.type === "piece") {
+    pieces = pieces.filter(piece => piece.id !== data.id);
+
+    seams = seams.filter(seam =>
+      seam.first !== data.id && seam.second !== data.id
+    );
+
+    selectedPiecesForSewing =
+      selectedPiecesForSewing.filter(piece => piece.id !== data.id);
+
+    updateSeams();
+  }
+
+  if (data.type === "button") {
+    buttons = buttons.filter(button => button.id !== data.id);
+  }
+
+  selectedObject = null;
+});
+
+document.getElementById("copyObject").addEventListener("click", () => {
+  if (!selectedObject) return;
+
+  const original = selectedObject;
+  const clone = original.element.cloneNode(true);
+
+  clone.dataset.id = original.type + "-" + (++objectCounter);
+  clone.classList.remove("selected");
+
+  const data = {
+    id: clone.dataset.id,
+    element: clone,
+    type: original.type,
+    rotation: original.rotation || 0,
+    x: original.x + 25,
+    y: original.y + 25,
+    width: original.width,
+    height: original.height,
+    fabric: original.fabric
+  };
+
+  clone.style.left = data.x + "px";
+  clone.style.top = data.y + "px";
+
+  if (data.type === "piece") {
+    pieces.push(data);
+    pieceLayer.appendChild(clone);
+  } else {
+    buttons.push(data);
+    buttonLayer.appendChild(clone);
+  }
+
+  enableObjectInteraction(clone, data);
+  selectObject(data);
+});
+
+/* =========================================
+   PAPER STYLE
+========================================= */
+
+document.getElementById("blankPaper").addEventListener("click", () => {
+  wrapper.classList.remove("grid-paper");
+
+  document.getElementById("blankPaper").classList.add("active");
+  document.getElementById("gridPaper").classList.remove("active");
+});
+
+document.getElementById("gridPaper").addEventListener("click", () => {
+  wrapper.classList.add("grid-paper");
+
+  document.getElementById("gridPaper").classList.add("active");
+  document.getElementById("blankPaper").classList.remove("active");
+});
+
+/* =========================================
+   CLEAR CANVAS
+========================================= */
+
+document.getElementById("clearCanvas").addEventListener("click", () => {
+  if (!confirm("Do you want to clear your entire drawing?")) return;
+
+  ctx.save();
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.restore();
+
+  pieces.forEach(piece => piece.element.remove());
+  buttons.forEach(button => button.element.remove());
+
+  pieces = [];
+  buttons = [];
+  seams = [];
+  selectedPiecesForSewing = [];
+  selectedObject = null;
+
+  seamLayer.innerHTML = "";
+});
+
+/* =========================================
+   UNDO & REDO
+========================================= */
+
+const undoButton = document.getElementById("undoButton");
+const redoButton = document.getElementById("redoButton");
+
+let drawingHistory = [];
+let redoHistory = [];
+
+function saveDrawingState() {
+  drawingHistory.push(canvas.toDataURL("image/png"));
+
+  if (drawingHistory.length > 30) {
+    drawingHistory.shift();
+  }
+
+  redoHistory = [];
+}
+
+function restoreDrawingState(imageData) {
+  const image = new Image();
+
+  image.onload = () => {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(
+      image,
+      0,
+      0,
+      wrapper.clientWidth,
+      wrapper.clientHeight
+    );
+  };
+
+  image.src = imageData;
+}
+
+undoButton.addEventListener("click", () => {
+  if (drawingHistory.length === 0) return;
+
+  redoHistory.push(canvas.toDataURL("image/png"));
+
+  const previous = drawingHistory.pop();
+  restoreDrawingState(previous);
+});
+
+redoButton.addEventListener("click", () => {
+  if (redoHistory.length === 0) return;
+
+  drawingHistory.push(canvas.toDataURL("image/png"));
+
+  const next = redoHistory.pop();
+  restoreDrawingState(next);
+});
+
+/* =========================================
+   INITIALIZATION
+========================================= */
+
+document.addEventListener("keydown", function(event) {
+
+  const target = event.target;
+
+  if (
+    target.matches("input, textarea, select") ||
+    target.isContentEditable
+  ) {
+    return;
+  }
+
+  if (
+    (event.ctrlKey || event.metaKey) &&
+    event.key.toLowerCase() === "z" &&
+    !event.shiftKey
+  ) {
+    event.preventDefault();
+    undoButton.click();
+  }
+
+  if (
+    (event.ctrlKey || event.metaKey) &&
+    event.key.toLowerCase() === "y"
+  ) {
+    event.preventDefault();
+    redoButton.click();
+  }
+
+  if (event.key === "Escape") {
+    previewModal.classList.remove("open");
+  }
+
+});
+
+/* =========================================
+   EXPORT DESIGN
+========================================= */
+
+document.getElementById("exportDesign").addEventListener("click", () => {
+  const exportCanvas = document.createElement("canvas");
+
+  exportCanvas.width = canvas.width;
+  exportCanvas.height = canvas.height;
+
+  const exportContext = exportCanvas.getContext("2d");
+
+  exportContext.drawImage(canvas, 0, 0);
+
+  const link = document.createElement("a");
+
+  link.download = "studio-s-design.png";
+  link.href = exportCanvas.toDataURL("image/png");
+
+  link.click();
+});
+
+/* =========================================
+   DESIGN PREVIEW
+========================================= */
+
+const previewModal = document.getElementById("previewModal");
+const garmentPreview = document.getElementById("garmentPreview");
+const garmentArtwork = document.getElementById("garmentArtwork");
+
+const previewTabs = document.querySelectorAll(".preview-tab");
+
+function updateDesignPreview(view) {
+  const drawingImage = canvas.toDataURL("image/png");
+
+  garmentArtwork.style.backgroundImage =
+    `url("${drawingImage}")`;
+
+  garmentPreview.classList.remove("preview-3d", "back-view");
+
+  previewTabs.forEach(tab => {
+    tab.classList.toggle(
+      "active",
+      tab.dataset.view === view
+    );
+  });
+
+  if (view === "back") {
+    garmentPreview.classList.add("back-view");
+  }
+
+  if (view === "3d") {
+    garmentPreview.classList.add("preview-3d");
+  }
+}
+
+document.getElementById("openPreview").addEventListener("click", () => {
+  updateDesignPreview("front");
+  previewModal.classList.add("open");
+});
+
+document.getElementById("closePreview").addEventListener("click", () => {
+  previewModal.classList.remove("open");
+});
+
+previewModal.addEventListener("click", event => {
+  if (event.target === previewModal) {
+    previewModal.classList.remove("open");
+  }
+});
+
+previewTabs.forEach(tab => {
+  tab.addEventListener("click", () => {
+    updateDesignPreview(tab.dataset.view);
+  });
+});
+
+
+/* =========================================
+   SAVE DESIGN
+========================================= */
+
+const SCRATCH_DRAFT_KEY = "studioS_current_scratch_draft";
+
+function getObjectSaveData(objects) {
+  return objects.map(object => ({
+    id: object.id,
+    type: object.type,
+    x: object.x,
+    y: object.y,
+    width: object.width,
+    height: object.height,
+    rotation: object.rotation || 0,
+    fabric: object.fabric || null,
+    style: object.element.style.cssText,
+    html: object.element.outerHTML
+  }));
+}
+
+function saveCurrentDesign() {
+  try {
+    const designData = {
+      title: document.getElementById("designName").value.trim()
+  || "Untitled Design",
+      createdAt: new Date().toISOString(),
+
+      canvas: {
+        image: canvas.toDataURL("image/png"),
+        width: canvas.width,
+        height: canvas.height
+      },
+
+      settings: {
+        selectedFabric: selectedFabric,
+        fabricMode: fabricMode,
+        currentColor: currentColor,
+        symmetryEnabled: symmetryEnabled,
+        paper: wrapper.classList.contains("grid-paper")
+          ? "grid"
+          : "blank"
+      },
+
+      colors: [...colors],
+
+      pieces: getObjectSaveData(pieces),
+      buttons: getObjectSaveData(buttons),
+
+      seams: seams.map(seam => ({
+        id: seam.id,
+        first: seam.first,
+        second: seam.second
+      }))
+    };
+
+    localStorage.setItem(
+      SCRATCH_DRAFT_KEY,
+      JSON.stringify(designData)
+    );
+
+    window.location.href = "./save.html";
+
+  } catch (error) {
+    console.error("Design could not be saved:", error);
+
+    alert(
+      "Your design could not be saved. " +
+      "The browser storage may be full."
+    );
+  }
+}
+
+document.getElementById("saveDesign").addEventListener(
+  "click",
+  saveCurrentDesign
+);
+
+loadColors();
+renderPalette();
+renderTemplates();
+renderFabrics();
+updateCursorSize();
+
+</script>
+
+</body>
+</html>

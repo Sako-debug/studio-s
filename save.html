@@ -1,0 +1,578 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Save Design — STUDIO S</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #f5f3ef;
+  color: #24231f;
+  font-family: 'DM Sans', sans-serif;
+}
+
+header {
+  height: 82px;
+  padding: 0 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #dedbd4;
+}
+
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 30px;
+  letter-spacing: 5px;
+}
+
+.back-link {
+  color: #555;
+  text-decoration: none;
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+main {
+  width: min(680px, 90%);
+  margin: 65px auto;
+}
+
+.eyebrow {
+  color: #928b7f;
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 15px;
+}
+
+h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(38px, 6vw, 54px);
+  font-weight: 400;
+  margin-bottom: 12px;
+}
+
+.intro {
+  color: #77736c;
+  font-size: 14px;
+  line-height: 1.8;
+  margin-bottom: 35px;
+}
+
+.panel {
+  background: #fff;
+  padding: 35px;
+  border: 1px solid #e8e5df;
+}
+
+.preview {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 20px;
+  margin-bottom: 35px;
+  background: #f8f7f4;
+  border: 1px solid #e8e5df;
+}
+
+.preview-color {
+  width: 75px;
+  height: 90px;
+  flex-shrink: 0;
+  border: 1px solid #dedbd4;
+  background: #d8d2c8;
+}
+
+.preview-info h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 21px;
+  font-weight: 400;
+  margin-bottom: 8px;
+}
+
+.preview-info p {
+  color: #77736c;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.field {
+  margin-bottom: 30px;
+}
+
+.field label,
+.field-title {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+input[type="text"] {
+  width: 100%;
+  padding: 15px;
+  border: 1px solid #dcd8d0;
+  background: #fff;
+  font: inherit;
+  font-size: 14px;
+  outline: none;
+}
+
+input[type="text"]:focus {
+  border-color: #82796c;
+}
+
+.options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.option {
+  border: 1px solid #dedbd4;
+  padding: 18px;
+  cursor: pointer;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  transition: .2s;
+}
+
+.option:has(input:checked) {
+  border-color: #292722;
+  background: #f8f7f4;
+}
+
+.option input {
+  margin-top: 3px;
+  accent-color: #292722;
+}
+
+.option strong {
+  display: block;
+  font-size: 13px;
+  margin-bottom: 5px;
+}
+
+.option small {
+  display: block;
+  color: #88837b;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.album-toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  margin-bottom: 18px;
+  cursor: pointer;
+}
+
+.album-toggle input {
+  accent-color: #292722;
+}
+
+.album-fields {
+  display: none;
+  border-left: 2px solid #e5e1d9;
+  padding-left: 18px;
+  margin-top: 18px;
+}
+
+.album-fields.visible {
+  display: block;
+}
+
+.note {
+  color: #89847c;
+  font-size: 11px;
+  line-height: 1.7;
+  margin-top: 25px;
+}
+
+.save-button {
+  width: 100%;
+  padding: 18px;
+  border: none;
+  background: #25241f;
+  color: white;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: .2s;
+  margin-top: 28px;
+}
+
+.save-button:hover {
+  background: #514b40;
+}
+
+.save-button:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
+
+.message {
+  display: none;
+  padding: 15px;
+  margin-top: 18px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.message.error,
+.message.success {
+  display: block;
+}
+
+.message.error {
+  background: #f8e9e6;
+  color: #873d32;
+}
+
+.message.success {
+  background: #edf2e9;
+  color: #40553a;
+}
+
+@media (max-width: 550px) {
+  main {
+    margin: 40px auto;
+  }
+
+  .panel {
+    padding: 23px;
+  }
+
+  .options {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">S</div>
+  <a href="./studio.html" class="back-link">← Back to Studio</a>
+</header>
+
+<main>
+
+  <p class="eyebrow">STUDIO S · YOUR CREATION</p>
+  <h1>Save your design.</h1>
+  <p class="intro">
+    Give your creation a name and decide how you want to organize it.
+  </p>
+
+  <section class="panel">
+
+    <div class="preview">
+      <div class="preview-color" id="previewColor"></div>
+
+      <div class="preview-info">
+        <h2 id="previewName">Your design</h2>
+        <p id="previewGarment">Garment: —</p>
+        <p id="previewFabric">Fabric: —</p>
+        <p id="previewColorText">Color: —</p>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="designName">Design name</label>
+      <input
+        type="text"
+        id="designName"
+        placeholder="e.g. Summer Collection 01"
+        maxlength="60"
+      >
+    </div>
+
+    <div class="field">
+      <span class="field-title">Design visibility</span>
+
+      <div class="options">
+        <label class="option">
+          <input type="radio" name="visibility" value="public" checked>
+          <span>
+            <strong>Public</strong>
+            <small>Visible to other members when community publishing is available.</small>
+          </span>
+        </label>
+
+        <label class="option">
+          <input type="radio" name="visibility" value="private">
+          <span>
+            <strong>Private</strong>
+            <small>Keep this design for yourself.</small>
+          </span>
+        </label>
+      </div>
+    </div>
+
+    <div class="field">
+      <span class="field-title">Add to an album</span>
+
+      <label class="album-toggle">
+        <input type="checkbox" id="useAlbum">
+        Add this design to an album
+      </label>
+
+      <div class="album-fields" id="albumFields">
+
+        <div class="field">
+          <label for="albumName">Album name</label>
+          <input
+            type="text"
+            id="albumName"
+            placeholder="e.g. My First Collection"
+            maxlength="60"
+          >
+        </div>
+
+        <div class="field">
+          <span class="field-title">Album visibility</span>
+
+          <div class="options">
+            <label class="option">
+              <input type="radio" name="albumVisibility" value="public" checked>
+              <span>
+                <strong>Public</strong>
+                <small>Visible to the community when publishing is available.</small>
+              </span>
+            </label>
+
+            <label class="option">
+              <input type="radio" name="albumVisibility" value="private">
+              <span>
+                <strong>Private</strong>
+                <small>Only for your own organization.</small>
+              </span>
+            </label>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <p class="note">
+      Your design will be saved in this browser. Visibility is stored
+      as a setting. Actual publication to the STUDIO S community
+      requires a connected online database.
+    </p>
+
+    <button class="save-button" id="saveButton">
+      Save design →
+    </button>
+
+    <div class="message" id="message"></div>
+
+  </section>
+</main>
+
+<script>
+"use strict";
+
+const DRAFT_KEY = "studioS_pending_design";
+const DESIGNS_KEY = "studioS_designs_v2";
+
+const useAlbum = document.getElementById("useAlbum");
+const albumFields = document.getElementById("albumFields");
+const saveButton = document.getElementById("saveButton");
+const message = document.getElementById("message");
+const designNameInput = document.getElementById("designName");
+
+let pendingDesign = null;
+
+// Entwurf aus app.js laden
+try {
+  const storedDraft = sessionStorage.getItem(DRAFT_KEY);
+
+  if (storedDraft) {
+    const parsedDraft = JSON.parse(storedDraft);
+
+    if (
+      parsedDraft &&
+      typeof parsedDraft === "object" &&
+      !Array.isArray(parsedDraft)
+    ) {
+      pendingDesign = parsedDraft;
+    }
+  }
+} catch (error) {
+  pendingDesign = null;
+}
+
+// Wenn kein Entwurf vorhanden ist
+if (!pendingDesign) {
+  showMessage(
+    "No design was found. Please return to the studio and try again.",
+    "error"
+  );
+
+  saveButton.disabled = true;
+}
+
+// Designinformationen anzeigen
+if (pendingDesign) {
+  designNameInput.value = pendingDesign.name || "";
+
+  document.getElementById("previewName").textContent =
+    pendingDesign.name || "Your design";
+
+  document.getElementById("previewGarment").textContent =
+    "Garment: " + (pendingDesign.garment || "Not specified");
+
+  document.getElementById("previewFabric").textContent =
+    "Fabric: " + (pendingDesign.fabric || "Not specified");
+
+  document.getElementById("previewColorText").textContent =
+    "Color: " + (pendingDesign.color || "Not specified");
+
+  document.getElementById("previewColor").style.background =
+    /^#[0-9a-f]{6}$/i.test(pendingDesign.color || "")
+      ? pendingDesign.color
+      : "#d8d2c8";
+}
+
+// Designnamen in der Vorschau aktualisieren
+designNameInput.addEventListener("input", () => {
+  document.getElementById("previewName").textContent =
+    designNameInput.value.trim() || "Your design";
+});
+
+// Album-Felder ein-/ausblenden
+useAlbum.addEventListener("change", () => {
+  albumFields.classList.toggle("visible", useAlbum.checked);
+});
+
+function showMessage(text, type) {
+  message.textContent = text;
+  message.className = "message " + type;
+}
+
+function getSelectedValue(name) {
+  const selected = document.querySelector(
+    'input[name="' + name + '"]:checked'
+  );
+
+  return selected ? selected.value : "private";
+}
+
+// Design speichern
+saveButton.addEventListener("click", () => {
+  if (!pendingDesign) {
+    showMessage(
+      "No design was found. Please return to the studio and try again.",
+      "error"
+    );
+    return;
+  }
+
+  const designName = designNameInput.value.trim();
+  const albumName = document.getElementById("albumName").value.trim();
+
+  if (!designName) {
+    showMessage("Please enter a name for your design.", "error");
+    return;
+  }
+
+  if (useAlbum.checked && !albumName) {
+    showMessage("Please enter a name for your album.", "error");
+    return;
+  }
+
+  let designs = [];
+
+  try {
+    const storedDesigns = localStorage.getItem(DESIGNS_KEY);
+
+    if (storedDesigns) {
+      designs = JSON.parse(storedDesigns);
+    }
+
+    if (!Array.isArray(designs)) {
+      throw new Error("Invalid saved designs");
+    }
+  } catch (error) {
+    showMessage("Your saved designs could not be loaded.", "error");
+    return;
+  }
+
+  const now = new Date().toISOString();
+
+  const savedDesign = {
+    ...pendingDesign,
+    id: pendingDesign.id || "design-" + Date.now(),
+    name: designName,
+    visibility: getSelectedValue("visibility"),
+    album: useAlbum.checked ? albumName : "",
+    albumVisibility: useAlbum.checked
+      ? getSelectedValue("albumVisibility")
+      : "",
+    createdAt: pendingDesign.createdAt || now,
+    updatedAt: now
+  };
+
+  const existingIndex = designs.findIndex(
+    design => design && design.id === savedDesign.id
+  );
+
+  if (existingIndex >= 0) {
+    designs[existingIndex] = savedDesign;
+  } else {
+    designs.unshift(savedDesign);
+  }
+
+  try {
+    localStorage.setItem(
+      DESIGNS_KEY,
+      JSON.stringify(designs)
+    );
+
+    // Erst nach erfolgreichem Speichern den Entwurf entfernen
+    sessionStorage.removeItem(DRAFT_KEY);
+
+    showMessage(
+      "Your design has been saved successfully.",
+      "success"
+    );
+
+    saveButton.textContent = "Saved ✓";
+    saveButton.disabled = true;
+
+    setTimeout(() => {
+      window.location.href = "./studio.html";
+    }, 1200);
+
+  } catch (error) {
+    showMessage(
+      "The design could not be saved. Your browser storage may be full.",
+      "error"
+    );
+  }
+});
+</script>
+
+</body>
+</html>

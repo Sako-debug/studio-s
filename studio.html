@@ -1,0 +1,135 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>STUDIO S — Design Studio</title>
+  <meta name="description" content="Create your own fashion designs with STUDIO S.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="style.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase.js"></script>
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+
+<body>
+
+  <header class="site-header">
+    <nav class="main-nav container">
+      <a href="index.html" class="logo" aria-label="STUDIO S Home">
+        <span class="logo-mark">S</span>
+        <span class="logo-name">STUDIO S</span>
+      </a>
+
+      <div class="nav-links">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="index.html#discover" class="nav-link">Discover</a>
+        <a href="studio.html" class="nav-link">Design Studio</a>
+        <a href="index.html#collection" class="nav-link">My Collection</a>
+        <a href="index.html#profile" class="nav-link">My Profile</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="studio-page-content">
+    <div class="studio-loading">
+      <p class="eyebrow">STUDIO S / DESIGN ATELIER</p>
+      <h1>Preparing your creative space...</h1>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-content container">
+
+      <div class="footer-brand">
+        <span class="footer-logo">S</span>
+        <h3>STUDIO S</h3>
+        <p>A creative space for the next generation of fashion.</p>
+      </div>
+
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="index.html#discover">Discover</a>
+        <a href="studio.html">Design Studio</a>
+      </div>
+
+      <p class="footer-copyright">
+        © 2026 STUDIO S. ALL RIGHTS RESERVED.
+      </p>
+
+    </div>
+  </footer>
+
+  <script type="module">
+    async function loadStudio() {
+      const main = document.getElementById("studio-page-content");
+
+      try {
+        const response = await fetch("./index.html");
+
+        if (!response.ok) {
+          throw new Error("index.html konnte nicht geladen werden.");
+        }
+
+        const html = await response.text();
+        const parser = new DOMParser();
+        const source = parser.parseFromString(html, "text/html");
+
+        const studio = source.querySelector("#studio-view");
+        const collection = source.querySelector("#collection-view");
+
+        if (!studio) {
+          throw new Error("Der Design-Editor wurde nicht gefunden.");
+        }
+
+        main.replaceChildren();
+        main.appendChild(document.importNode(studio, true));
+
+        if (collection) {
+          main.appendChild(document.importNode(collection, true));
+        }
+
+        const THREE = await import("three");
+window.THREE = THREE;
+
+const THREE_MODULE = await import("three");
+window.THREE = THREE_MODULE;
+
+
+
+        const editor = main.querySelector("#studio-view");
+
+        editor.style.setProperty("display", "block", "important");
+        editor.style.setProperty("visibility", "visible", "important");
+        editor.style.setProperty("opacity", "1", "important");
+        editor.style.setProperty("min-height", "800px", "important");
+
+      } catch (error) {
+        console.error("STUDIO S Fehler:", error);
+
+        main.innerHTML = `
+          <div style="padding:40px;">
+            <h2>Das Design Studio konnte nicht geladen werden.</h2>
+          </div>
+        `;
+      }
+    }
+
+    loadStudio();
+  </script>
+
+</body>
+</html>
